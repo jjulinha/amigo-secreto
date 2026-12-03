@@ -117,7 +117,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 .row{display:flex;gap:10px;margin-top:16px}.row button{flex:1;margin:0}
 
 .pn{display:block;max-width:100%;text-align:center}
-.knw{position:relative;display:block;width:100%;height:50px}
+.knw{position:relative;display:block;width:100%;height:42px}
 .kn{position:absolute;left:50%;translate:-50% 0;width:auto;max-width:none;object-fit:contain;filter:saturate(.85) brightness(.88) drop-shadow(0 2px 2px #0007)}
 
 .intro{position:fixed;inset:0;z-index:40;background:var(--knitc) var(--knit,none);background-size:72px 80px;overflow:hidden}
@@ -743,7 +743,7 @@ $('#pfile').addEventListener('change',async()=>{const f=$('#pfile').files[0];if(
 
 
 
-const KN={'julia':['kn-julia.png',25.0,7.6],'bruno':['kn-bruno.png',25.9,7.1],'pedro':['kn-pedro.png',25.4,7.8],'ana':['kn-ana.png',25.7,8.0],'helena maria':['kn-helena-maria.png',27.6,6.1],'naiguel':['kn-naiguel.png',30.7,7.6],'maristela':['kn-maristela.png',25.7,7.6],'marcio':['kn-marcio.png',26.0,7.0],'vanize':['kn-vanize.png',25.4,7.8],'marina':['kn-marina.png',38.3,7.5],'fabio':['kn-fabio.png',46.3,-0.4],'adriana':['kn-adriana.png',38.0,7.6]};
+const KN={'julia':['kn-julia.png',25.0,7.6],'bruno':['kn-bruno.png',25.9,7.1],'pedro':['kn-pedro.png',25.4,7.8],'ana':['kn-ana.png',25.7,8.0],'helena maria':['kn-helena-maria.png',27.6,6.1],'naiguel':['kn-naiguel.png',30.7,7.6],'maristela':['kn-maristela.png',25.7,7.6],'marcio':['kn-marcio.png',26.0,7.0],'vanize':['kn-vanize.png',25.4,7.8],'marina':['kn-marina.png',25.7,7.6],'fabio':['kn-fabio.png',33.6,-0.4],'adriana':['kn-adriana.png',25.5,7.6]};
 const nameArt=p=>{const k=KN[norm(p.name)];return k?`<span class="knw"><img class="kn" src="${k[0]}" alt="${esc(p.name)}" style="height:${k[1]}px;top:${k[2]}px"></span>`:`<span class="pn">${esc(p.name)}</span>`};
 function knitImg(rows,pal,cw,ch,bg){
   const H=rows.length,Wd=rows[0].length,c=document.createElement('canvas');c.width=Wd*cw;c.height=H*ch;const x=c.getContext('2d');
