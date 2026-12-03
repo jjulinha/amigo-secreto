@@ -61,6 +61,26 @@ button{font:800 16px Nunito,sans-serif;cursor:pointer}
 .ghost{min-height:44px;border:2.5px solid currentColor;border-radius:999px;background:transparent;color:var(--cream);padding:0 18px}
 .link{display:block;margin:14px auto 0;background:none;border:0;color:var(--cream);text-decoration:underline;font-weight:700;min-height:44px}
 .mini{min-height:34px;font-size:13px;padding:0 12px;margin:2px;border-width:1.5px}
+.pinbox{position:relative;display:flex;justify-content:center;gap:12px;max-width:300px;margin:14px auto 0;cursor:text;-webkit-tap-highlight-color:transparent}
+.pinbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;box-shadow:none;background:none;color:transparent;caret-color:transparent;z-index:2;border-radius:18px}
+.cell{position:relative;width:60px;height:70px;border-radius:18px;background:var(--cream);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px #e8cfa6,0 6px 0 -2px #0003;display:grid;place-items:center;transition:box-shadow .2s}
+.cell b{position:relative;width:22px;height:28px;opacity:0;transform:scale(0) rotate(-30deg);transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .15s}
+.cell b::before,.cell b::after{content:'';position:absolute;top:0;width:9px;height:27px;border-radius:50%;background:var(--red)}
+.cell b::before{left:0;rotate:-28deg}.cell b::after{right:0;rotate:28deg}
+.cell.on b{opacity:1;transform:none}
+.pinbox.focus .cell.cur{box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--pink),0 6px 0 -2px #0003}
+.pinbox.focus .cell.cur::after{content:'';position:absolute;left:32%;right:32%;bottom:12px;height:3px;border-radius:2px;background:var(--pinkd);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pinbox.busy .cell{animation:pbusy .9s ease-in-out infinite}.pinbox.busy .cell:nth-child(3){animation-delay:.1s}.pinbox.busy .cell:nth-child(4){animation-delay:.2s}.pinbox.busy .cell:nth-child(5){animation-delay:.3s}
+@keyframes pbusy{50%{transform:translateY(-6px)}}
+.step{min-height:26px}
+body.kb header,body.kb>.band,body.kb .lint,body.kb .tabs{display:none}
+body.kb .wrap{padding-top:6px}
+body.kb .scene{width:min(220px,62%);margin-top:54px}
+body.kb .scene .to{font-size:17px}
+body.kb #main .t{font-size:24px;margin:6px auto 2px}
+body.kb #main .hint{display:none}
+body.kb #main .link{margin-top:4px}
 .msg{min-height:22px;margin:10px 0 0;color:var(--pink);font-weight:800;font-size:15px;text-align:center}
 .tabs{display:flex;gap:6px;background:var(--cream);border-radius:999px;padding:5px;margin:0 0 30px;box-shadow:0 6px 0 -2px #0003}
 .tabs button{flex:1;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px Nunito,sans-serif}
@@ -239,21 +259,18 @@ function avatar(p){
 }
 const tag=(p,cls='')=>`<span class="rt ${cls}" style="--r:${TILT[idx(p)%TILT.length]}deg;--d:${(-idx(p)*.73).toFixed(2)}s">${avatar(p)}</span>`;
 const scene=(p,pins)=>`<div class="scene"><div class="gt"></div>${pins?'<div class="pinrow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>':''}${tag(p)}<div class="to"><i>Para:</i>${esc(p.name)}</div></div>`;
-function setMain(key,html){if(key===viewKey)return;viewKey=key;$('#main').innerHTML=html;const f=$('#main input:not([type=range])');if(f)f.focus()}
+function setMain(key,html){if(key===viewKey)return;viewKey=key;firstPin=null;document.body.classList.remove('kb');$('#main').innerHTML=html;const f=$('#main input:not([type=range]):not(#pin):not(#p1)');if(f)f.focus()}
 function ribbons(){}
 
+const pinbox=id=>`<div class="pinbox" id="pb"><input id="${id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Senha de 4 dígitos"><span class="cell cur"><b></b></span><span class="cell"><b></b></span><span class="cell"><b></b></span><span class="cell"><b></b></span></div>`;
+let firstPin=null;
 const V={
   grid:()=>{const l=sorted();return `<h2 class="t">Quem é <em>você?</em></h2><p class="lbl">Toque na sua etiqueta.</p>`+
     (l.length?`<div class="grid">${l.map(p=>`<button class="person" data-act="pick" data-id="${esc(p.id)}">${tag(p)}${nameArt(p)}<small>${!drawn()&&!p.wp?'primeiro acesso':''}</small></button>`).join('')}</div>`
     :`<p class="hint" style="margin-top:20px">${admin?'Cadastre os participantes no painel.':'O organizador ainda não cadastrou ninguém.'}</p>`)},
-  create:p=>`${scene(p,1)}<h2 class="t">Crie sua <em>senha</em></h2><p class="lbl">Primeiro acesso. São 4 números.</p><form id="fnew" autocomplete="off">
-    <input id="p1" class="pin" type="password" inputmode="numeric" maxlength="4" aria-label="Senha de 4 dígitos" required>
-    <label for="p2">Repita a senha</label><input id="p2" class="pin" type="password" inputmode="numeric" maxlength="4" required>
-    <button class="primary" id="bt">Criar senha e entrar</button><p class="msg" id="msg"></p></form>
+  create:p=>`${scene(p,1)}<h2 class="t">Crie sua <em>senha</em></h2><p class="lbl step" id="step">São 4 números. Toque nas casinhas.</p><form id="fnew" autocomplete="off">${pinbox('p1')}<p class="msg" id="msg" role="status"></p></form>
     <p class="hint">Guarde bem: é a única chave do seu resultado. Ninguém recupera, nem o organizador.</p><button class="link" data-act="back">Não sou eu</button>`,
-  login:p=>`${scene(p,1)}<h2 class="t">Digite sua <em>senha</em></h2><form id="fpin" autocomplete="off">
-    <input id="pin" class="pin" type="password" inputmode="numeric" maxlength="4" aria-label="Senha de 4 dígitos" required>
-    <button class="primary" id="bt">${drawn()?'Abrir meu presente':'Entrar'}</button><p class="msg" id="msg"></p></form><button class="link" data-act="back">Não sou eu</button>`,
+  login:p=>`${scene(p,1)}<h2 class="t">Digite sua <em>senha</em></h2><p class="lbl step" id="step">Toque nas casinhas.</p><form id="fpin" autocomplete="off">${pinbox('pin')}<p class="msg" id="msg" role="status"></p></form><button class="link" data-act="back">Não sou eu</button>`,
   locked:p=>`${scene(p)}<h2 class="t">Sem <em>senha</em></h2><p class="lbl">Essa pessoa não criou a senha antes do sorteio. Fale com o organizador.</p><button class="link" data-act="back">Voltar</button>`,
   wait:p=>`${scene(p)}<h2 class="t">Tudo <em>certo</em></h2><p class="lbl">Você está no sorteio. Volte quando o organizador sortear e use a mesma senha.</p><div class="joined"><p class="lbl">Já estão no suéter</p><div class="jrow" id="jrow"></div></div><button class="link" data-act="logout">Sair</button>`,
   unwrap:p=>`${scene(p)}<h2 class="t">Deslize para <em>abrir</em></h2>
@@ -338,10 +355,9 @@ async function addPerson(){
 }
 
 async function createPin(){
-  const p=byId(pick),a=$('#p1').value,b=$('#p2').value;
-  if(!/^\d{4}$/.test(a))return msg('A senha precisa ter exatamente 4 números.');
-  if(a!==b)return msg('As senhas não batem.');
-  busy=true;$('#bt').disabled=true;$('#bt').textContent='Criando sua chave…';
+  const p=byId(pick),a=firstPin;
+  if(!/^\d{4}$/.test(a||''))return;
+  busy=true;pinBusy(true);msg('Criando sua chave…');
   try{
     const fresh=await ref(p.id).get();
     if(!fresh.exists||fresh.data().wp){msg('Essa pessoa já tem senha. Se não foi você, fale com o organizador.');return}
@@ -350,19 +366,19 @@ async function createPin(){
     const salt=rnd(16),iv=rnd(12),wp=b64(await S.encrypt({name:'AES-GCM',iv},await pinKey(a,salt),priv)),now=Date.now();
     await ref(p.id).update({pub,wp,salt:b64(salt),iv:b64(iv),claimed:now,last:now,entries:(p.entries||0)+1,log:addLog(p,'criou a senha')});
     authed=p.id;logged=p.id;justJoined=p.id;
-  }catch(e){msg(e&&e.code==='invalid_argument'?'Você não tem permissão para entrar. Peça acesso de colaborador ao organizador.':'Não consegui salvar. Tente de novo.')}
-  finally{busy=false;const bt=$('#bt');if(bt){bt.disabled=false;bt.textContent='Criar senha e entrar'}}
+  }catch(e){shakeBox();msg(e&&e.code==='invalid_argument'?'Você não tem permissão para entrar. Peça acesso de colaborador ao organizador.':'Não consegui salvar. Tente de novo.')}
+  finally{busy=false;pinBusy(false);if(authed!==p.id){firstPin=null;setStep('São 4 números. Toque nas casinhas.');clearPin()}}
 }
 
 async function login(){
-  const p=byId(pick),pin=$('#pin').value,label=drawn()?'Abrir meu presente':'Entrar';
-  if(Date.now()<lockUntil)return msg(`Muitas tentativas. Espere ${Math.ceil((lockUntil-Date.now())/1000)} s.`);
-  if(!/^\d{4}$/.test(pin))return msg('Digite os 4 números.');
-  busy=true;$('#bt').disabled=true;$('#bt').textContent='Abrindo…';
-  const done=()=>{busy=false;const bt=$('#bt');if(bt){bt.disabled=false;bt.textContent=label}};
+  const p=byId(pick),pin=$('#pin').value;
+  if(Date.now()<lockUntil){clearPin();return msg(`Muitas tentativas. Espere ${Math.ceil((lockUntil-Date.now())/1000)} s.`)}
+  if(!/^\d{4}$/.test(pin))return;
+  busy=true;pinBusy(true);msg('Abrindo…');
+  const done=()=>{busy=false;pinBusy(false)};
   let raw;
   try{raw=await S.decrypt({name:'AES-GCM',iv:ub(p.iv)},await pinKey(pin,ub(p.salt)),ub(p.wp))}
-  catch{fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}msg('Senha incorreta.');$('#pin').value='';wrongPin();done();
+  catch{fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}msg('Senha incorreta. Tente de novo.');clearPin();wrongPin();shakeBox();done();
     ref(p.id).update({fails:(p.fails||0)+1,log:addLog(p,'errou a senha')}).catch(()=>{});return}
   const now=Date.now(),upd={entries:(p.entries||0)+1,last:now};
   if(drawn()){
@@ -656,8 +672,23 @@ async function doDraw(){
 
 function ask(title,text,label,fn,input,extra){$('#mx').innerHTML=extra||'';$('#mok').hidden=false;const mi=$('#minput');mi.hidden=input===undefined;mi.value=input||'';$('#mt').textContent=title;$('#mtext').textContent=text;$('#mok').textContent=label;$('#mok').disabled=false;$('#mmsg').textContent='';modalFn=fn;$('#modal').hidden=false}
 
-document.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const id=e.target.id;if(id==='fnew')createPin();if(id==='fpin')login();if(id==='fadd')addPerson()});
-document.addEventListener('input',e=>{if(e.target.id==='sl'&&+e.target.value>=96)unwrap();if(['pin','p1','p2'].includes(e.target.id))setPins(e.target.value.length)});
+document.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const id=e.target.id;if(id==='fnew'||id==='fpin')pinFull();if(id==='fadd')addPerson()});
+document.addEventListener('input',e=>{if(e.target.id==='sl'&&+e.target.value>=96)unwrap();
+  if(e.target.id==='pin'||e.target.id==='p1'){const t=e.target,v=t.value.replace(/\D/g,'').slice(0,4);if(t.value!==v)t.value=v;if(busy)return;if(v.length)msg('');paintPin(v.length);setPins(v.length);if(v.length===4)setTimeout(pinFull,220)}});
+function pinFull(){const t=$('#pin')||$('#p1');if(!t||busy||t.value.length!==4)return;
+  if(t.id==='pin')return login();
+  if(!firstPin){firstPin=t.value;clearPin();setStep('Agora repita a mesma senha.');return}
+  if(t.value!==firstPin){firstPin=null;clearPin();shakeBox();wrongPin();setStep('São 4 números. Toque nas casinhas.');return msg('Não bateu. Crie de novo.')}
+  createPin()}
+function paintPin(n){document.querySelectorAll('#pb .cell').forEach((c,i)=>{c.classList.toggle('on',i<n);c.classList.toggle('cur',i===Math.min(n,3)&&n<4)})}
+function clearPin(){const t=$('#pin')||$('#p1');if(t)t.value='';paintPin(0);setPins(0)}
+function pinBusy(on){const b=$('#pb');if(!b)return;b.classList.toggle('busy',on);const t=b.querySelector('input');if(t)t.readOnly=on}
+function setStep(txt){const s=$('#step');if(!s||s.textContent===txt)return;s.textContent=txt;if(mo('pin'))s.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})}
+function shakeBox(){const b=$('#pb');if(!b||!mo('pin'))return;b.animate([{transform:'none'},{transform:'translateX(-12px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(3px)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
+function kbOn(on){document.body.classList.toggle('kb',on&&matchMedia('(pointer:coarse)').matches);const b=$('#pb');if(b)b.classList.toggle('focus',on);if(on)requestAnimationFrame(()=>scrollTo(0,0))}
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#pb'))kbOn(true)});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#pb'))setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('#pb'))kbOn(false)},60)});
+if(window.visualViewport){let base=innerHeight;visualViewport.addEventListener('resize',()=>{const h=visualViewport.height;if(h>base)base=h;const pb=$('#pb input');if(pb&&document.activeElement===pb)document.body.classList.toggle('kb',h<base*.85)})}
 document.addEventListener('change',e=>{if(e.target.id==='sl'&&!revealed){const s=e.target,v=+s.value,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/250);s.value=v*(1-k*(2-k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,p=id&&byId(id);
