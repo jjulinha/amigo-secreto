@@ -83,6 +83,67 @@ body.kb #main .hint{display:none}
 body.kb #main .link{margin-top:4px}
 .snd{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:30;width:40px;height:40px;border-radius:50%;border:2px solid #f6eedb99;background:#123214cc;color:var(--cream);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px)}
 .snd svg{width:20px;height:20px}.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}.snd[aria-pressed=false]{opacity:.7}
+
+/* lista de desejos */
+.wl{color:var(--cream)}
+.wl-who{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.wl-who .av0{width:96px;height:96px;border-radius:50%;overflow:hidden;border:5px solid var(--cream);box-shadow:0 0 0 3px var(--red),0 10px 20px -8px #000a;background:#f4a7a7;display:grid;place-items:center;font:400 30px 'Titan One';color:#fff}
+.wl-who .av0 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.wl-lead{margin:0 auto 4px;color:#d9e8cf;text-align:center;font-weight:700;font-size:15px;max-width:330px}
+.wl-people{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 10px;margin:4px -20px 0;scrollbar-width:none}
+.wl-people::-webkit-scrollbar{display:none}
+.wl-p{flex:none;width:62px;background:none;border:0;padding:0;color:var(--cream);font:800 12px Nunito;text-align:center;opacity:.75}
+.wl-p[aria-current=true]{opacity:1}
+.wl-p .pi{position:relative;display:block;width:52px;height:52px;margin:0 auto 3px;border-radius:50%;overflow:hidden;background:#f4a7a7;border:3px solid #ffffff55;display:grid;place-items:center;font:400 17px 'Titan One';color:#fff}
+.wl-p[aria-current=true] .pi{border-color:var(--pink);box-shadow:0 0 0 3px var(--pinkd)}
+.wl-p .pi img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.wl-p .dot{position:absolute;right:-1px;bottom:-1px;width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid var(--knitc);display:grid;place-items:center;font-size:9px;color:#3b0f25}
+.wl-p .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-bar{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.wl-bar i{width:34px;height:8px;border-radius:9px;background:#ffffff26;transition:background .3s}.wl-bar i.on{background:var(--pink)}
+.wl-card{background:var(--cream);color:var(--ink);border-radius:24px;padding:18px 16px 16px;margin-top:14px;box-shadow:0 8px 0 -3px #0004;text-align:left}
+.wl-card h3{font:400 19px 'Titan One',sans-serif;margin:0 0 2px;color:var(--red)}
+.wl-sub{font-size:13px;color:var(--mut);margin:0 0 12px;font-weight:700}
+.wl-row{margin:0 0 14px}.wl-row:last-child{margin-bottom:0}
+.wl-rowh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.wl-rowh b{font-weight:900;font-size:14px}
+.wl-chips{display:flex;gap:7px;flex-wrap:wrap}
+.wl-chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.wl-chips.scroll::-webkit-scrollbar{display:none}
+.wl-chip{flex:none;min-width:48px;height:42px;padding:0 13px;border-radius:14px;border:2px solid var(--line);background:#fffaf0;color:var(--ink);font:800 15px Nunito;transition:transform .15s,background .15s}
+.wl-chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);box-shadow:0 4px 0 #8b1520}
+.wl-chip.tg[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#3b0f25;box-shadow:0 4px 0 var(--pinkd)}
+.wl-chip .em{margin-right:5px}
+.wl-f{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.wl-f .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:400 14px 'Titan One';display:grid;place-items:center}
+.wl input.wl-in,.wl textarea{flex:1;width:100%;height:48px;border:2px solid var(--line);border-radius:14px;background:#fffaf0;color:var(--ink);font:700 16px Nunito;padding:0 12px;outline:none;box-shadow:none;margin:0}
+.wl input.wl-in:focus,.wl textarea:focus{border-color:var(--pink)}
+.wl textarea{height:64px;padding:10px 12px;resize:none;display:block}
+.wl-lk{flex:none;width:44px;height:48px;border-radius:14px;border:2px solid var(--line);background:#fffaf0;color:var(--mut);font-size:18px;padding:0}
+.wl-lk.on{border-color:var(--pink)}
+.wl-url{display:none;margin:-2px 0 10px 34px}.wl-url.show{display:block}.wl-url input.wl-in{height:42px;font-size:14px}
+.wl-mini{width:34px;height:30px;flex:none}
+.wl svg text{font:400 22px 'Titan One',sans-serif;fill:#fff}.wl-mini text{font-size:30px!important}
+.wl-closet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;margin-top:4px}
+.wl-gar{text-align:center}.wl-gar svg{width:100%;height:96px;display:block;filter:drop-shadow(0 5px 0 #0002)}
+.wl-gar .nm{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.wl-gar.off svg{opacity:.45}.wl-gar .nd{display:block;text-transform:none;letter-spacing:0;font-weight:700}
+.wl-tw{position:relative;margin:14px 0 0 14px}
+.wl-tag{position:relative;background:#fffaf0;border-radius:6px 16px 16px 6px;padding:14px 14px 14px 34px;box-shadow:inset 0 0 0 2px var(--line);font-weight:900;font-size:17px;line-height:1.25;color:var(--ink);rotate:-1.6deg;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);overflow-wrap:anywhere}
+.wl-tw:nth-of-type(2) .wl-tag{rotate:1.2deg;background:#fde3ef}.wl-tw:nth-of-type(3) .wl-tag{rotate:-.6deg;background:#e9f2df}
+.wl-tag::before{content:'';position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px #c9b98f}
+.wl-tag .no{display:block;font:400 12px 'Titan One';color:var(--red);letter-spacing:.06em;margin-bottom:2px}
+.wl-tag a{display:inline-block;margin-top:6px;font-size:13px;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;text-decoration:none}
+.wl-patches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wl-patch{aspect-ratio:1;border-radius:50%;background:#fbd5e8;display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 4px #fbd5e8,inset 0 0 0 6px #e59cc0,0 5px 0 -1px #0002}
+.wl-patch .e{font-size:30px;line-height:1}.wl-patch .l{font-weight:900;font-size:12.5px;color:#5a1838;margin-top:2px}
+.wl-patch:nth-child(3n+2){background:#e9f2df;box-shadow:inset 0 0 0 4px #e9f2df,inset 0 0 0 6px #9cc28c,0 5px 0 -1px #0002}.wl-patch:nth-child(3n+2) .l{color:var(--ink)}
+.wl-patch:nth-child(3n){background:#fff0c9;box-shadow:inset 0 0 0 4px #fff0c9,inset 0 0 0 6px #e3bf5e,0 5px 0 -1px #0002}.wl-patch:nth-child(3n) .l{color:#6b4b00}
+.wl-nope{display:flex;flex-wrap:wrap;gap:8px}
+.wl-nope span{position:relative;background:#fffaf0;border:2px dashed #e7a99c;color:#7a2a1d;font-weight:900;border-radius:12px;padding:6px 12px 6px 30px}
+.wl-nope span::before{content:'✕';position:absolute;left:9px;top:50%;translate:0 -50%;color:var(--red);font:400 15px 'Titan One'}
+.wl-empty{text-align:center}.wl-empty .big{font:400 46px 'Titan One';color:#e2d8bf;line-height:1}
+.wl-foot{font-size:13px;color:#b9cdb0;text-align:center;margin-top:10px}
+.wl .ghost.wl-edit{display:block;margin:16px auto 0;color:var(--cream);border-color:var(--cream)}
+.mylist{display:block;margin:12px auto 0;color:var(--cream)!important;border-color:var(--cream)!important}
 .msg{min-height:22px;margin:10px 0 0;color:var(--pink);font-weight:800;font-size:15px;text-align:center}
 .tabs{display:flex;gap:6px;background:var(--cream);border-radius:999px;padding:5px;margin:0 0 30px;box-shadow:0 6px 0 -2px #0003}
 .tabs button{flex:1;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px Nunito,sans-serif}
@@ -273,6 +334,55 @@ function ribbons(){}
 
 const pinbox=id=>`<div class="pinbox" id="pb"><input id="${id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Senha de 4 dígitos"><span class="cell cur"><b></b></span><span class="cell"><b></b></span><span class="cell"><b></b></span><span class="cell"><b></b></span></div>`;
 let firstPin=null;
+
+/* ---------- lista de desejos ---------- */
+let listView=null;
+const WTAGS=[['Livro','📚'],['Roupa','👕'],['Cozinha','🍳'],['Planta','🪴'],['Vinho','🍷'],['Chocolate','🍫'],['Beleza','💄'],['Casa','🛋️'],['Jogo','🎲'],['Música','🎧'],['Esporte','⚽'],['Experiência','🎟️']];
+const WSZ={cam:['PP','P','M','G','GG','XG'],cal:Array.from({length:11},(_,i)=>String(34+i*2)),pe:Array.from({length:14},(_,i)=>String(33+i))};
+const GSH={cam:'M38 10 L18 16 L4 38 L22 46 L28 36 L28 94 L92 94 L92 36 L98 46 L116 38 L102 16 L82 10 Q60 26 38 10Z',cal:'M30 6 L90 6 L96 96 L70 96 L60 36 L50 96 L24 96Z',pe:'M8 60 Q8 44 22 42 L44 38 Q52 24 66 30 L80 40 Q100 46 110 60 Q114 72 104 76 L14 76 Q8 74 8 60Z'};
+const GPOS={cam:[60,66],cal:[60,30],pe:[66,54]};
+const garSvg=(k,v,cls)=>{const c=v?'#c8202e':'#d1c5a6',p=GPOS[k];return `<svg class="${cls||''}" viewBox="0 0 120 100" aria-hidden="true"><defs><pattern id="kn${k}" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 0 L4 8 L8 0" fill="none" stroke="#0003" stroke-width="2.2"/></pattern></defs><path d="${GSH[k]}" fill="${c}"/><path d="${GSH[k]}" fill="url(#kn${k})"/>${k==='pe'?'<path d="M14 70 L106 70" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':''}${v?`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle">${esc(v)}</text>`:''}</svg>`};
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+const wishOf=p=>{const w=p&&p.wish&&typeof p.wish==='object'?p.wish:{};return{cam:WSZ.cam.includes(w.cam)?w.cam:'',cal:WSZ.cal.includes(w.cal)?w.cal:'',pe:WSZ.pe.includes(w.pe)?w.pe:'',
+  ideas:(Array.isArray(w.ideas)?w.ideas:[]).slice(0,3).map(i=>({t:String(i&&i.t||'').slice(0,120),u:String(i&&i.u||'').slice(0,500)})),
+  tags:(Array.isArray(w.tags)?w.tags:[]).filter(t=>WTAGS.some(x=>x[0]===t)),no:String(w.no||'').slice(0,200),at:+w.at||0}};
+const hasWish=p=>{const w=wishOf(p);return !!(w.cam||w.cal||w.pe||w.ideas.some(i=>i.t.trim())||w.tags.length||w.no.trim())};
+const first=p=>esc(String(p.name).split(' ')[0]);
+function faceImg(p){const ph=typeof p.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo)?p.photo:'',pp=PH[norm(p.name)];
+  const src=ph||(pp?pp[0]+'.jpg':'');return src?`<img src="${src}" alt="">`:esc(String(p.name).trim().slice(0,1).toUpperCase())}
+function wlPeople(cur){return `<div class="wl-people" role="list">${sorted().map(x=>`<button class="wl-p" role="listitem" data-act="wlsee" data-id="${esc(x.id)}" aria-current="${x.id===cur}"><span class="pi">${faceImg(x)}${hasWish(x)?'<span class="dot">✓</span>':''}</span><span class="nm">${x.id===logged?'Eu':first(x)}</span></button>`).join('')}</div>`}
+function wlRead(me,p){const w=wishOf(p),f=first(p),own=p.id===me.id,ideas=w.ideas.filter(i=>i.t.trim());
+  const head=`<div class="wl-who"><span class="av0">${faceImg(p)}</span><h2 class="t">${own?'Minha <em>lista</em>':`O que ${/a$/i.test(p.name.split(' ')[0])?'a':'o'} <em>${f}</em> quer`}</h2></div>`;
+  if(!hasWish(p))return head+`<div class="wl-card wl-empty"><div class="big">?</div><h3>${own?'Sua lista está vazia':'Ainda não preencheu'}</h3><p class="wl-sub" style="margin:4px 0 0">${own?'Leva um minuto e ajuda muito quem te tirou.':`Quando ${f} preencher, aparece aqui sozinho.`}</p></div>`+(own?`<button class="primary" data-act="wledit">Preencher minha lista</button>`:'');
+  const upd=w.at?`Atualizada ${fmt(w.at)}`:'';
+  return head
+   +((w.cam||w.cal||w.pe)?`<div class="wl-card"><h3>Guarda-roupa</h3><p class="wl-sub">${upd}</p><div class="wl-closet">${[['cam','Camiseta'],['cal','Calça'],['pe','Calçado']].map(([k,l])=>`<div class="wl-gar ${w[k]?'':'off'}">${garSvg(k,w[k])}<div class="nm">${l}${w[k]?'':'<span class="nd">não disse</span>'}</div></div>`).join('')}</div></div>`:'')
+   +(ideas.length?`<div class="wl-card"><h3>${own?'Eu gostaria':'Gostaria'} de ganhar</h3><p class="wl-sub">Escolha uma, ou use de inspiração.</p>${ideas.map((i,k)=>{const u=safeUrl(i.u);return `<div class="wl-tw"><div class="wl-tag"><span class="no">IDEIA ${k+1}</span>${esc(i.t)}${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener nofollow">ver na loja ↗</a>`:''}</div></div>`}).join('')}</div>`:'')
+   +(w.tags.length?`<div class="wl-card"><h3>${own?'Eu curto':'Curte'}</h3><p class="wl-sub">Pra fugir da lista sem errar.</p><div class="wl-patches">${w.tags.map((t,k)=>`<div class="wl-patch" style="rotate:${[-4,3,-2,2,-3,4][k%6]}deg"><div class="e">${WTAGS.find(x=>x[0]===t)[1]}</div><div class="l">${esc(t)}</div></div>`).join('')}</div></div>`:'')
+   +(w.no.trim()?`<div class="wl-card"><h3>Melhor não</h3><div class="wl-nope">${w.no.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'')
+   +(own?`<button class="ghost wl-edit" data-act="wledit">Editar minha lista</button>`:'')}
+function wlEdit(p){const w=wishOf(p),ch=(k,vals)=>vals.map(v=>`<button type="button" class="wl-chip" data-wk="${k}" aria-pressed="${w[k]===v}">${v}</button>`).join('');
+  const ideas=[0,1,2].map(i=>{const it=w.ideas[i]||{t:'',u:''};return `<div class="wl-f"><span class="n">${i+1}</span><input class="wl-in" data-wi="${i}" maxlength="120" value="${esc(it.t)}" placeholder="${['Ex.: livro de receitas','Ex.: fone sem fio','Ex.: vale de café'][i]}"><button type="button" class="wl-lk ${it.u?'on':''}" data-act="wllink" aria-label="Adicionar link">🔗</button></div><div class="wl-url ${it.u?'show':''}"><input class="wl-in" data-wu="${i}" maxlength="500" inputmode="url" value="${esc(it.u)}" placeholder="Cole o link (opcional)"></div>`}).join('');
+  return `<div class="wl-who"><span class="av0">${faceImg(p)}</span><h2 class="t">Minha <em>lista</em></h2><p class="wl-lead">Ajude quem te tirou a acertar. Todo mundo do amigo secreto pode ver, caso queiram te dar mais presentes.</p></div>
+  <div class="wl-bar" id="wlbar"><i></i><i></i><i></i><i></i></div>
+  <div class="wl-card"><h3>Tamanhos</h3><p class="wl-sub">Toque no seu. Pode pular o que não quiser.</p>
+   <div class="wl-row"><div class="wl-rowh"><span id="gcam">${garSvg('cam',w.cam,'wl-mini')}</span><b>Camiseta</b></div><div class="wl-chips">${ch('cam',WSZ.cam)}</div></div>
+   <div class="wl-row"><div class="wl-rowh"><span id="gcal">${garSvg('cal',w.cal,'wl-mini')}</span><b>Calça</b></div><div class="wl-chips scroll">${ch('cal',WSZ.cal)}</div></div>
+   <div class="wl-row"><div class="wl-rowh"><span id="gpe">${garSvg('pe',w.pe,'wl-mini')}</span><b>Calçado</b></div><div class="wl-chips scroll">${ch('pe',WSZ.pe)}</div></div></div>
+  <div class="wl-card"><h3>Eu gostaria de ganhar</h3><p class="wl-sub">Até 3 ideias. Link é opcional.</p>${ideas}</div>
+  <div class="wl-card"><h3>Eu curto</h3><p class="wl-sub">Pra quem quiser fugir da lista.</p><div class="wl-chips">${WTAGS.map(([t,e])=>`<button type="button" class="wl-chip tg" data-wt="${t}" aria-pressed="${w.tags.includes(t)}"><span class="em">${e}</span>${t}</button>`).join('')}</div></div>
+  <div class="wl-card"><h3>Melhor não</h3><p class="wl-sub">O que você não usa ou já tem demais.</p><textarea id="wlno" maxlength="200" placeholder="Ex.: perfume, caneca, meia">${esc(w.no)}</textarea></div>
+  <p class="msg" id="wlmsg" role="status"></p><button class="primary" data-act="wlsave" style="margin-top:6px">Salvar minha lista</button>
+  ${hasWish(p)?'<button class="link" data-act="wlcancel">Cancelar</button>':''}<p class="wl-foot">Dá pra mudar quando quiser.</p>`}
+function wlCollect(){const g=k=>{const b=document.querySelector(`.wl-chip[data-wk="${k}"][aria-pressed=true]`);return b?b.textContent:''};
+  return{cam:g('cam'),cal:g('cal'),pe:g('pe'),ideas:[0,1,2].map(i=>({t:($(`[data-wi="${i}"]`).value||'').trim().slice(0,120),u:($(`[data-wu="${i}"]`).value||'').trim().slice(0,500)})).filter(i=>i.t),
+    tags:[...document.querySelectorAll('.wl-chip[data-wt][aria-pressed=true]')].map(b=>b.dataset.wt),no:($('#wlno').value||'').trim().slice(0,200),at:Date.now()}}
+function wlProg(){const b=document.querySelectorAll('#wlbar i');if(!b.length)return;const w=wlCollect(),st=[!!(w.cam||w.cal||w.pe),w.ideas.length>0,w.tags.length>0,!!w.no];b.forEach((x,i)=>x.classList.toggle('on',st[i]))}
+function V_list(me){const lv=listView,p=byId(lv.id)||me;return `<div class="wl">${wlPeople(p.id)}${lv.edit&&p.id===me.id?wlEdit(me):wlRead(me,p)}
+  ${drawn()&&unlocked?`<button class="ghost mylist" data-act="wlback">Voltar pro meu presente</button>`:''}<button class="link" data-act="logout">Sair</button></div>`}
+async function wlSave(){const me=byId(logged);if(!me||busy)return;busy=true;const m=$('#wlmsg');m.textContent='Salvando…';
+  try{await ref(me.id).update({wish:wlCollect()});listView={id:me.id,edit:false};viewKey='';render();scrollTo({top:0,behavior:'smooth'});if(window.SFX)SFX.jingle()}
+  catch(e){m.textContent='Não deu pra salvar. Tente de novo.'}finally{busy=false}}
 const V={
   grid:()=>{const l=sorted();return `<h2 class="t">Quem é <em>você?</em></h2><p class="lbl">Toque na sua etiqueta.</p>`+
     (l.length?`<div class="grid">${l.map(p=>`<button class="person" data-act="pick" data-id="${esc(p.id)}">${tag(p)}${nameArt(p)}<small>${!drawn()&&!p.wp?'primeiro acesso':''}</small></button>`).join('')}</div>`
@@ -281,9 +391,9 @@ const V={
     <p class="hint">Guarde bem: é a única chave do seu resultado. Ninguém recupera, nem o organizador.</p><button class="link" data-act="back">Não sou eu</button>`,
   login:p=>`${scene(p,1)}<h2 class="t">Digite sua <em>senha</em></h2><p class="lbl step" id="step">Toque nas casinhas.</p><form id="fpin" autocomplete="off">${pinbox('pin')}<p class="msg" id="msg" role="status"></p></form><button class="link" data-act="back">Não sou eu</button>`,
   locked:p=>`${scene(p)}<h2 class="t">Sem <em>senha</em></h2><p class="lbl">Essa pessoa não criou a senha antes do sorteio. Fale com o organizador.</p><button class="link" data-act="back">Voltar</button>`,
-  wait:p=>`${scene(p)}<h2 class="t">Tudo <em>certo</em></h2><p class="lbl">Você está no sorteio. Volte quando o organizador sortear e use a mesma senha.</p><div class="joined"><p class="lbl">Já estão no suéter</p><div class="jrow" id="jrow"></div></div><button class="link" data-act="logout">Sair</button>`,
+  wait:p=>`${scene(p)}<h2 class="t">Tudo <em>certo</em></h2><p class="lbl">Você está no sorteio. Volte quando o organizador sortear e use a mesma senha.</p><div class="joined"><p class="lbl">Já estão no suéter</p><div class="jrow" id="jrow"></div></div><button class="ghost mylist" data-act="wlmine">🎁 Minha lista de desejos</button><button class="link" data-act="logout">Sair</button>`,
   unwrap:p=>`${scene(p)}<h2 class="t">Deslize para <em>abrir</em></h2>
-    <div class="slide"><span>Deslize</span><input type="range" id="sl" min="0" max="100" value="0" aria-label="Deslize para abrir"></div><button class="link" data-act="logout">Agora não</button>`
+    <div class="slide"><span>Deslize</span><input type="range" id="sl" min="0" max="100" value="0" aria-label="Deslize para abrir"></div><button class="ghost mylist" data-act="wlmine">🎁 Minha lista de desejos</button><button class="link" data-act="logout">Agora não</button>`
 };
 
 function render(){
@@ -296,7 +406,8 @@ function render(){
   $('#tabs').hidden=!orgTab();$('#tme').setAttribute('aria-pressed',!showAdmin);$('#torg').setAttribute('aria-pressed',showAdmin);
   $('#main').hidden=showAdmin;
   document.body.dataset.v=(!p&&!showAdmin)?'grid':'in';
-  if(unlocked&&p&&byId(unlocked))setMain('unwrap:'+p.id,V.unwrap(p));
+  if(listView&&p&&logged===p.id){const t=byId(listView.id)||p;setMain('list:'+listView.id+':'+(listView.edit?'e':'r'+(t.wish&&t.wish.at||0))+':'+players.map(x=>x.id+hasWish(x)).join(),V_list(p));if(listView.edit)wlProg()}
+  else if(unlocked&&p&&byId(unlocked))setMain('unwrap:'+p.id,V.unwrap(p));
   else if(!p)setMain('grid:'+players.map(x=>x.id+(x.photo||'').length+x.name+!!x.wp).join()+drawn(),V.grid());
   else if(authed===p.id&&!drawn()){setMain('wait:'+p.id,V.wait(p));renderJoined();if(justJoined===p.id){justJoined=null;requestAnimationFrame(playJoin)}}
   else if(!p.wp)setMain(drawn()?'locked:'+p.id:'create:'+p.id,drawn()?V.locked(p):V.create(p));
@@ -340,9 +451,9 @@ function renderAdmin(){
       ${Object.keys(FIX).length?`<p style="margin:0 0 10px"><strong>Par combinado:</strong> ${esc(Object.entries(FIX).map(([g,r])=>(byId(g)||{}).name+' tira '+(byId(r)||{}).name).join('; '))}. Só você vê isso.</p>`:''}
       <button class="primary" style="margin:0 0 8px" data-act="draw" ${ready?'':'disabled'}>Sortear agora</button>`
     :`<p><strong>${l.filter(p=>p.seen).length} de ${game.n}</strong> já abriram o presente.</p>`;
-  const waHead=`<div class="row" style="margin:6px 0 4px"><button class="ghost mini" style="flex:1;color:var(--ink);border-color:var(--ink)" data-act="copygroup">Copiar aviso pro grupo</button></div><p class="hint" style="margin:0 0 6px">${open?'Os botões “Avisar” abrem o WhatsApp de cada pessoa com o convite pronto pra criar a senha.':'Os botões “Avisar” abrem o WhatsApp de cada pessoa avisando que o sorteio aconteceu. O resultado nunca vai na mensagem.'}</p>`;
+  const waHead=`<div class="row" style="margin:6px 0 4px"><button class="ghost mini" style="flex:1;color:var(--ink);border-color:var(--ink)" data-act="copygroup">Copiar aviso pro grupo</button><button class="ghost mini" style="flex:1;color:var(--ink);border-color:var(--ink)" data-act="copylists">Copiar aviso das listas</button></div><p class="hint" style="margin:0 0 6px">${open?'Os botões “Avisar” abrem o WhatsApp de cada pessoa com o convite pronto pra criar a senha.':'Os botões “Avisar” abrem o WhatsApp de cada pessoa avisando que o sorteio aconteceu. O resultado nunca vai na mensagem.'}</p>`;
   const rows=l.map(p=>`<tr><td><strong>${esc(p.name)}</strong><span class="sm">${/^\d{12,13}$/.test(p.phone||'')?fmtTel(p.phone):'<span class="warn">sem contato</span>'}</span></td>
-    <td>${open?(p.wp?'<span class="ok">Criada</span>':'<span class="no">Pendente</span>'):(p.seen?'<span class="ok">Já abriu</span>':'<span class="no">Ainda não abriu</span>')}</td>
+    <td>${open?(p.wp?'<span class="ok">Criada</span>':'<span class="no">Pendente</span>'):(p.seen?'<span class="ok">Já abriu</span>':'<span class="no">Ainda não abriu</span>')}${hasWish(p)?'<br><small>🎁 lista preenchida</small>':'<br><small style="opacity:.6">sem lista</small>'}</td>
     <td class="n">${p.entries||0}</td><td>${fmt(p.last)}</td><td class="n">${p.fails||0}</td>
     <td>${p.deliver?'<span class="sm" style="color:#1d7a3a;font-weight:800">Recebe pelo WhatsApp</span>':''}${delivBtns(p,open)}${waBtn(p,open)}${open?`<button class="ghost mini" data-act="deliv" data-id="${esc(p.id)}">${p.deliver?'Tirar do WhatsApp':'Entregar por WhatsApp'}</button><button class="ghost mini" data-act="tel" data-id="${esc(p.id)}">Contato</button><button class="ghost mini" data-act="photo" data-id="${esc(p.id)}">Foto</button>${p.wp?`<button class="ghost mini" data-act="reset" data-id="${esc(p.id)}">Zerar senha</button>`:''}<button class="ghost mini" data-act="rm" data-id="${esc(p.id)}">Remover</button>`:''}</td></tr>`).join('');
   const log=l.flatMap(p=>(p.log||[]).map(x=>({...x,who:p.name}))).sort((a,b)=>b.t-a.t).slice(0,80);
@@ -522,11 +633,11 @@ function playReveal(p,r,test){
   R.innerHTML='<style>'+ANIM_CSS+'</style>'+ANIM_HTML
     .replace('__AV__',ph?`<img src="${ph}" alt="">`:PH[norm(r.name)]?`<img src="${PH[norm(r.name)][0]}.jpg" alt="" style="object-position:50% 100%">`:`<span>${ini}</span>`)
     .replace('__NAME__',esc(r.name))
-    .replace('__WA__',(d?`<a class="wa" id="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">${WA}Ver o contato de ${esc(r.name.split(' ')[0])} no WhatsApp</a>`:'')+(/^\d{12,13}$/.test(p.phone||'')?`<a class="wa2" id="wa2" href="https://wa.me/${p.phone}?text=${encodeURIComponent('Meu amigo secreto: '+r.name+(d?' · contato: https://wa.me/'+d:''))}" target="_blank" rel="noopener">Guardar o resultado no meu WhatsApp</a>`:''))
+    .replace('__WA__',(d?`<a class="wa" id="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">${WA}Ver o contato de ${esc(r.name.split(' ')[0])} no WhatsApp</a>`:'')+(/^\d{12,13}$/.test(p.phone||'')?`<a class="wa2" id="wa2" href="https://wa.me/${p.phone}?text=${encodeURIComponent('Meu amigo secreto: '+r.name+(d?' · contato: https://wa.me/'+d:''))}" target="_blank" rel="noopener">Guardar o resultado no meu WhatsApp</a>`:'')+(test?'':`<a class="wa2" href="#" data-act="wlsee" data-id="${esc(r.id)}" style="margin-top:6px">🎁 Ver a lista de desejos de ${esc(r.name.split(' ')[0])}</a>`))
     .replace('__HINT__',(d?'':'Contato não cadastrado. ')+(test?'Teste: nada foi gravado e o sorteio não mudou.':'Resultado travado: não dá para refazer nem trocar.'))
     .replace('__ACT__',test?'closeov':'logout').replace('__CLOSE__',test?'Fechar teste':'Esconder e sair');
   document.body.appendChild(host);document.body.style.overflow='hidden';
-  R.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;closeOv();if(a==='logout'){pick=authed=unlocked=revealed=logged=null;showAdmin=false;ribbons(true);render();scrollTo(0,0)}});
+  R.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='wlsee')e.preventDefault();closeOv();if(a==='wlsee'){listView={id:b.dataset.id,edit:false};render();scrollTo(0,0);return}if(a==='logout'){listView=null;pick=authed=unlocked=revealed=logged=null;showAdmin=false;ribbons(true);render();scrollTo(0,0)}});
   const $=id=>R.getElementById(id),st=$('st');
   $('snow').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*23)%30}%"></i>`).join('');
   const IN='cubic-bezier(.55,0,1,.45)',IO='cubic-bezier(.65,0,.35,1)';
@@ -686,6 +797,10 @@ async function doDraw(){
 function ask(title,text,label,fn,input,extra){$('#mx').innerHTML=extra||'';$('#mok').hidden=false;const mi=$('#minput');mi.hidden=input===undefined;mi.value=input||'';$('#mt').textContent=title;$('#mtext').textContent=text;$('#mok').textContent=label;$('#mok').disabled=false;$('#mmsg').textContent='';modalFn=fn;$('#modal').hidden=false}
 
 {const sb=document.getElementById('snd'),sy=on=>{sb.setAttribute('aria-pressed',on);sb.setAttribute('aria-label',on?'Som ligado':'Som desligado')};if(window.SFX){sy(SFX.isOn());SFX.onChange(sy);sb.addEventListener('click',()=>SFX.toggle())}else sb.hidden=true}
+document.addEventListener('click',e=>{const c=e.target.closest('.wl-chip');if(!c)return;const on=c.getAttribute('aria-pressed')!=='true';
+  if(c.dataset.wk){document.querySelectorAll(`.wl-chip[data-wk="${c.dataset.wk}"]`).forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed',on);const g=$('#g'+c.dataset.wk);if(g)g.innerHTML=garSvg(c.dataset.wk,on?c.textContent:'','wl-mini');if(on&&window.SFX)SFX.needle(2)}
+  else{c.setAttribute('aria-pressed',on);if(on&&window.SFX)SFX.pop()}wlProg()});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.wl'))wlProg()});
 document.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const id=e.target.id;if(id==='fnew'||id==='fpin')pinFull();if(id==='fadd')addPerson()});
 document.addEventListener('input',e=>{if(e.target.id==='sl'&&+e.target.value>=96)unwrap();
   if(e.target.id==='pin'||e.target.id==='p1'){const t=e.target,v=t.value.replace(/\D/g,'').slice(0,4);if(t.value!==v)t.value=v;if(busy)return;if(v.length)msg('');if(window.SFX&&v.length>(+t.dataset.n||0))SFX.needle(v.length);t.dataset.n=v.length;paintPin(v.length);setPins(v.length);if(v.length===4)setTimeout(pinFull,220)}});
@@ -718,6 +833,8 @@ document.addEventListener('click',e=>{
       $('#minput').hidden=true;$('#mx').innerHTML=`<a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-act="closemx" href="https://wa.me/${p.phone}?text=${encodeURIComponent(resultMsg(p,r))}" target="_blank" rel="noopener">Abrir WhatsApp de ${esc(p.name.split(' ')[0])}</a>`;
       $('#mok').hidden=true;const now=Date.now();ref(p.id).update({seen:p.seen||now,last:now,log:addLog(p,'resultado enviado pelo WhatsApp do organizador')}).catch(()=>{});
       return new Promise(()=>{})},'');setTimeout(()=>$('#minput').focus(),50)}
+  if(a==='copylists'&&isOrg()){const t=`🎁 Novidade no amigo secreto: agora cada um tem uma lista de desejos!\n\nEntra no link, toca no seu nome, digita sua senha e toca em "Minha lista de desejos". Coloca seus tamanhos (camiseta, calça, calçado), até 3 ideias de presente e o que você curte.\n\nTodo mundo pode ver a lista de todo mundo, então ajuda quem te tirou e quem quiser te dar um mimo extra:\n${LINK}`;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar aviso das listas'},1800)}).catch(()=>{b.textContent='Não deu pra copiar'})}
   if(a==='copygroup'&&isOrg()){const open=!drawn(),t=open?`O amigo secreto já está no ar! Entra no link, toca no seu nome e cria sua senha de 4 números: ${LINK}`:`O sorteio do amigo secreto aconteceu! Entra no link, toca no seu nome e usa sua senha pra abrir o seu presente: ${LINK}`;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar aviso pro grupo'},1800)}).catch(()=>{b.textContent='Não deu pra copiar'})}
   if(a==='testtoast'&&isOrg())showDrawToast();
@@ -729,9 +846,16 @@ document.addEventListener('click',e=>{
   if(a==='tab-org'&&orgTab()){showAdmin=true;render()}
   if(a==='gsignin'){signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{b.textContent='Não deu pra entrar. Tente de novo.'})}
   if(a==='gsignout'){signOut(auth).then(()=>signInAnonymously(auth))}
+  if(a==='wlmine'){listView={id:logged,edit:!hasWish(byId(logged)||{})};render();scrollTo(0,0);return}
+  if(a==='wlsee'){if(window.SFX)SFX.pop();listView={id:b.dataset.id,edit:false};render();scrollTo({top:0,behavior:'smooth'});return}
+  if(a==='wledit'){listView={id:logged,edit:true};render();scrollTo(0,0);return}
+  if(a==='wlcancel'){listView={id:logged,edit:false};render();return}
+  if(a==='wlback'){listView=null;revealed=null;render();scrollTo(0,0);return}
+  if(a==='wlsave'){wlSave();return}
+  if(a==='wllink'){const u=b.parentElement.nextElementSibling;u.classList.toggle('show');b.classList.toggle('on',u.classList.contains('show'));if(u.classList.contains('show'))u.querySelector('input').focus();return}
   if(a==='pick'&&window.SFX)SFX.pop();
   if(a==='pick'){const fr=b.querySelector('.rt'),from=fr&&fr.getBoundingClientRect();pick=id;fails=0;render();scrollTo(0,0);if(mo('flip')){flipTo(from,document.querySelector('#main .scene .rt'),'0deg','-14deg');document.querySelectorAll('#main .gt,#main .to,#main .pinrow').forEach(el=>el.animate([{opacity:0,transform:'translateY(40px) scale(.9)'},{opacity:1,transform:'none'}],{duration:500,delay:80,easing:SPR,fill:'backwards',composite:'add'}));stagger('#main > :not(.scene)',220)}}
-  if(a==='back'||a==='logout'){const prev=pick,sr=document.querySelector('#main .scene .rt'),from=sr&&sr.getBoundingClientRect();closeOv();pick=authed=unlocked=revealed=logged=null;showAdmin=false;ribbons(true);render();scrollTo(0,0);
+  if(a==='back'||a==='logout'){listView=null;const prev=pick,sr=document.querySelector('#main .scene .rt'),from=sr&&sr.getBoundingClientRect();closeOv();pick=authed=unlocked=revealed=logged=null;showAdmin=false;ribbons(true);render();scrollTo(0,0);
     const g=prev&&document.querySelector(`.person[data-id="${CSS.escape(prev)}"] .rt`);if(g&&mo('flip')){g.scrollIntoView({block:'center'});flipTo(from,g,'-14deg','0deg');document.querySelectorAll('.grid .person').forEach((el,i)=>{if(!el.contains(g))el.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:380,delay:120+i*30,easing:'ease-out',fill:'backwards'})})}}
   if(a==='cancel')$('#modal').hidden=true;
   if(a==='ok'&&modalFn){$('#mok').disabled=true;modalFn().then(()=>{$('#modal').hidden=true}).catch(()=>{$('#mmsg').textContent='Não deu certo. Confira e tente de novo.';$('#mok').disabled=false})}

@@ -21,7 +21,7 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['pub','wp','salt','iv','claimed','last','entries','log']))
         || (signed() && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['entries','fails','last','seen','log']));
+               .hasOnly(['entries','fails','last','seen','log','wish']));
     }
   }
 }
