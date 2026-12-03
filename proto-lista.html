@@ -64,6 +64,34 @@ ol.w a{color:var(--red);font-size:13px;display:block;font-weight:800}
 .demo button{border:2px solid #ffffff40;background:none;color:#d9e8cf;border-radius:999px;font:800 12px Nunito;padding:6px 12px}
 .demo button[aria-pressed=true]{background:#ffffff26;color:#fff}
 [hidden]{display:none!important}
+/* visual */
+.closet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;margin-top:4px}
+.gar{text-align:center}
+.gar svg{width:100%;height:96px;display:block;filter:drop-shadow(0 5px 0 #0002)}
+.gar .nm{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.gar.off svg{opacity:.45;filter:none}
+.gar svg text{font:400 22px 'Titan One',sans-serif;fill:#fff}
+.gar.off svg text{font-size:13px;fill:var(--ink)}
+.rowh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.rowh b{margin:0;font-weight:900;font-size:14px}
+.mini{width:34px;height:30px;flex:none}.mini text{font:400 11px 'Titan One';fill:#fff}
+.tagw{position:relative;margin:14px 0 0 14px}
+.gtag{position:relative;background:#fffaf0;border-radius:6px 16px 16px 6px;padding:14px 14px 14px 34px;box-shadow:0 6px 0 -2px #0003,0 0 0 2px var(--line) inset;font-weight:900;font-size:17px;line-height:1.25;color:var(--ink);rotate:-1.6deg;
+  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+.tagw:nth-of-type(2) .gtag{rotate:1.2deg;background:#fde3ef}.tagw:nth-of-type(3) .gtag{rotate:-.6deg;background:#e9f2df}
+.gtag::before{content:'';position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px #c9b98f}
+.gtag .no{display:block;font:400 12px 'Titan One';color:var(--red);letter-spacing:.06em;margin-bottom:2px}
+.gtag a{display:inline-block;margin-top:6px;font-size:13px;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;text-decoration:none}
+.yarn{position:absolute;left:-14px;top:-14px;width:40px;height:44px;pointer-events:none}
+.patches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.patch{aspect-ratio:1;border-radius:50%;background:#fbd5e8;display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 4px #fbd5e8,inset 0 0 0 6px #e59cc0,0 5px 0 -1px #0002;rotate:var(--r,0deg)}
+.patch .e{font-size:30px;line-height:1}.patch .l{font-weight:900;font-size:12.5px;color:#5a1838;margin-top:2px}
+.patch:nth-child(3n+2){background:#e9f2df;box-shadow:inset 0 0 0 4px #e9f2df,inset 0 0 0 6px #9cc28c,0 5px 0 -1px #0002}.patch:nth-child(3n+2) .l{color:var(--ink)}
+.patch:nth-child(3n){background:#fff0c9;box-shadow:inset 0 0 0 4px #fff0c9,inset 0 0 0 6px #e3bf5e,0 5px 0 -1px #0002}.patch:nth-child(3n) .l{color:#6b4b00}
+.nope{display:flex;flex-wrap:wrap;gap:8px}
+.nope span{position:relative;background:#fffaf0;border:2px dashed #e7a99c;color:#7a2a1d;font-weight:900;border-radius:12px;padding:6px 12px 6px 30px}
+.nope span::before{content:'✕';position:absolute;left:9px;top:50%;translate:0 -50%;color:var(--red);font:400 15px 'Titan One'}
+.hero{display:flex;align-items:center;gap:8px;justify-content:center;margin:2px 0 0;font-weight:800;color:#d9e8cf;font-size:14px}
+.chip .em{margin-right:5px}
 </style></head><body><div class="wrap">
 
 <div class="proto" role="group" aria-label="Telas do protótipo">
@@ -80,10 +108,10 @@ ol.w a{color:var(--red);font-size:13px;display:block;font-weight:800}
 
   <div class="card">
     <h3>Tamanhos</h3><p class="sub">Toque no seu. Pode pular o que não quiser.</p>
-    <div class="row"><b>Camiseta</b><div class="chips" data-k="cam">
+    <div class="row"><div class="rowh"><svg class="mini" data-g="cam" viewBox="0 0 120 100"></svg><b>Camiseta</b></div><div class="chips" data-k="cam">
       <button class="chip">PP</button><button class="chip">P</button><button class="chip">M</button><button class="chip">G</button><button class="chip">GG</button><button class="chip">XG</button></div></div>
-    <div class="row"><b>Calça</b><div class="chips scroll" data-k="cal"></div></div>
-    <div class="row"><b>Calçado</b><div class="chips scroll" data-k="pe"></div></div>
+    <div class="row"><div class="rowh"><svg class="mini" data-g="cal" viewBox="0 0 120 100"></svg><b>Calça</b></div><div class="chips scroll" data-k="cal"></div></div>
+    <div class="row"><div class="rowh"><svg class="mini" data-g="pe" viewBox="0 0 120 100"></svg><b>Calçado</b></div><div class="chips scroll" data-k="pe"></div></div>
   </div>
 
   <div class="card">
@@ -94,7 +122,7 @@ ol.w a{color:var(--red);font-size:13px;display:block;font-weight:800}
   <div class="card">
     <h3>Eu curto</h3><p class="sub">Pra quem quiser fugir da lista.</p>
     <div class="chips" data-k="tags" data-multi>
-      <button class="chip tag">Livro</button><button class="chip tag">Roupa</button><button class="chip tag">Cozinha</button><button class="chip tag">Planta</button><button class="chip tag">Vinho</button><button class="chip tag">Chocolate</button><button class="chip tag">Beleza</button><button class="chip tag">Casa</button><button class="chip tag">Jogo</button><button class="chip tag">Música</button><button class="chip tag">Esporte</button><button class="chip tag">Experiência</button></div>
+      <button class="chip tag"><span class="em">📚</span>Livro</button><button class="chip tag"><span class="em">👕</span>Roupa</button><button class="chip tag"><span class="em">🍳</span>Cozinha</button><button class="chip tag"><span class="em">🪴</span>Planta</button><button class="chip tag"><span class="em">🍷</span>Vinho</button><button class="chip tag"><span class="em">🍫</span>Chocolate</button><button class="chip tag"><span class="em">💄</span>Beleza</button><button class="chip tag"><span class="em">🛋️</span>Casa</button><button class="chip tag"><span class="em">🎲</span>Jogo</button><button class="chip tag"><span class="em">🎧</span>Música</button><button class="chip tag"><span class="em">⚽</span>Esporte</button><button class="chip tag"><span class="em">🎟️</span>Experiência</button></div>
   </div>
 
   <div class="card">
@@ -112,15 +140,22 @@ ol.w a{color:var(--red);font-size:13px;display:block;font-weight:800}
   <p class="lead">Aparece embaixo do resultado, depois da animação.</p></div>
   <div id="full">
     <div class="card">
-      <h3>Tamanhos</h3><p class="sub">Atualizado ontem às 19:40</p>
-      <div class="sizes"><div class="sz"><small>Camiseta</small><span>G</span></div><div class="sz"><small>Calça</small><span>44</span></div><div class="sz no"><small>Calçado</small><span>não disse</span></div></div>
+      <h3>Guarda-roupa do Márcio</h3><p class="sub">Atualizado ontem às 19:40</p>
+      <div class="closet">
+        <div class="gar"><svg data-g="cam" data-v="G" viewBox="0 0 120 100"></svg><div class="nm">Camiseta</div></div>
+        <div class="gar"><svg data-g="cal" data-v="44" viewBox="0 0 120 100"></svg><div class="nm">Calça</div></div>
+        <div class="gar off"><svg data-g="pe" data-v="?" viewBox="0 0 120 100"></svg><div class="nm">Calçado<br><span style="text-transform:none;letter-spacing:0;font-weight:700">não disse</span></div></div>
+      </div>
     </div>
     <div class="card">
-      <h3>Ele gostaria de ganhar</h3>
-      <ol class="w"><li><div>Avental de churrasco de couro<a href="#" onclick="return false">ver link ↗</a></div></li><li><div>Livro do Laurentino Gomes</div></li><li><div>Uma cerveja artesanal diferente</div></li></ol>
+      <h3>Ele gostaria de ganhar</h3><p class="sub">Escolha uma, ou use de inspiração.</p>
+      <div class="tagw"><div class="gtag"><span class="no">IDEIA 1</span>Avental de churrasco de couro<br><a href="#" onclick="return false">ver na loja ↗</a></div></div>
+      <div class="tagw"><div class="gtag"><span class="no">IDEIA 2</span>Livro do Laurentino Gomes</div></div>
+      <div class="tagw"><div class="gtag"><span class="no">IDEIA 3</span>Uma cerveja artesanal diferente</div></div>
     </div>
-    <div class="card"><h3>Ele curte</h3><div class="tags"><span>Cozinha</span><span>Livro</span><span>Música</span></div></div>
-    <div class="card"><h3>Melhor não</h3><div class="avoid">Perfume e meia, por favor 😅</div></div>
+    <div class="card"><h3>Ele curte</h3><p class="sub">Pra fugir da lista sem errar.</p>
+      <div class="patches"><div class="patch" style="--r:-4deg"><div class="e">🍳</div><div class="l">Cozinha</div></div><div class="patch" style="--r:3deg"><div class="e">📚</div><div class="l">Livro</div></div><div class="patch" style="--r:-2deg"><div class="e">🎧</div><div class="l">Música</div></div></div></div>
+    <div class="card"><h3>Melhor não</h3><div class="nope"><span>Perfume</span><span>Meia</span></div></div>
   </div>
   <div id="none" hidden>
     <div class="card empty"><div class="big">?</div><h3>Ainda não preencheu</h3><p class="sub" style="margin:4px 0 0">Quando o Márcio preencher, aparece aqui sozinho. O organizador lembra o grupo, sem entregar quem tirou quem.</p></div>
@@ -142,6 +177,16 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-d]');if(d){document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===d));$('#full').hidden=d.dataset.d!=='full';$('#none').hidden=d.dataset.d!=='none'}
   if(e.target.id==='save'){const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 });
+const KNIT=`<defs><pattern id="kn" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 0 L4 8 L8 0" fill="none" stroke="#0003" stroke-width="2.2"/></pattern></defs>`;
+const SH={cam:'M38 10 L18 16 L4 38 L22 46 L28 36 L28 94 L92 94 L92 36 L98 46 L116 38 L102 16 L82 10 Q60 26 38 10Z',
+  cal:'M30 6 L90 6 L96 96 L70 96 L60 36 L50 96 L24 96Z',
+  pe:'M8 60 Q8 44 22 42 L44 38 Q52 24 66 30 L80 40 Q100 46 110 60 Q114 72 104 76 L14 76 Q8 74 8 60Z'};
+const POS={cam:[60,66],cal:[60,30],pe:[62,64]};
+function gar(svg,v,col){const k=svg.dataset.g,c=col||'#c8202e',p=POS[k];
+  svg.innerHTML=KNIT+`<path d="${SH[k]}" fill="${c}"/><path d="${SH[k]}" fill="url(#kn)"/>`+(k==='cam'?'<path d="M38 10 Q60 26 82 10" fill="none" stroke="#fff6" stroke-width="3"/>':'')+(k==='pe'?'<path d="M14 70 L106 70" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':'')+(k==='cal'?'<path d="M30 14 L90 14" stroke="#fff6" stroke-width="3"/>':'')+(v?`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle">${v}</text>`:'')}
+document.querySelectorAll('.closet svg').forEach(s=>gar(s,s.dataset.v==='?'?'':s.dataset.v,s.dataset.v==='?'?'#b9ad8f':null));
+function minis(){document.querySelectorAll('svg.mini').forEach(s=>{const sel=document.querySelector(`[data-k=${s.dataset.g}] [aria-pressed=true]`);gar(s,sel?sel.textContent:'',sel?null:'#d8cdb0')})}
+minis();document.addEventListener('click',()=>setTimeout(minis,0));
 document.addEventListener('input',prog);
 function prog(){const s=[!!document.querySelector('.card:nth-of-type(1) [aria-pressed=true]')||!!document.querySelector('[data-k] [aria-pressed=true]:not(.tag)'),
   [...document.querySelectorAll('[data-i]')].some(i=>i.value.trim()),!!document.querySelector('.tag[aria-pressed=true]'),!!$('#avoid').value.trim()];
