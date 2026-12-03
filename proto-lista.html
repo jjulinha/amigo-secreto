@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protótipo · Minha lista</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--knitc:#1a441b;--deep:#123214;--red:#c8202e;--cream:#f6eedb;--pink:#f39ac6;--pinkd:#b9578a;--ink:#173d18;--mut:#5b7a5c;--line:#e2d8bf}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cream);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;
+  background:var(--knitc);background-image:
+  radial-gradient(ellipse 5px 9px at 30% 50%,#ffffff10 60%,#0000 62%),radial-gradient(ellipse 5px 9px at 70% 50%,#00000018 60%,#0000 62%);background-size:16px 18px}
+.wrap{max-width:520px;margin:0 auto;padding:16px 18px 60px}
+.proto{display:flex;gap:6px;background:#0003;border-radius:999px;padding:5px;margin-bottom:6px}
+.proto button{flex:1;border:0;border-radius:999px;background:none;color:#d9e8cf;font:800 13px Nunito;padding:9px 6px}
+.proto button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.pnote{font-size:12px;color:#b9cdb0;text-align:center;margin:0 0 6px}
+.who{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.av{width:92px;height:92px;border-radius:50%;object-fit:cover;border:5px solid var(--cream);box-shadow:0 0 0 3px var(--red),0 10px 20px -8px #000a;background:#f4a7a7}
+.t{font:400 30px/1.1 'Titan One',sans-serif;margin:14px 0 4px;text-align:center;color:var(--pink);text-shadow:0 3px 0 var(--pinkd)}
+.t em{font-style:normal;color:var(--cream);text-shadow:0 3px 0 #0005}
+.lead{margin:0 auto 4px;color:#d9e8cf;text-align:center;font-weight:700;font-size:15px;max-width:330px}
+.bar{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.bar i{width:34px;height:8px;border-radius:9px;background:#ffffff26;transition:background .3s}
+.bar i.on{background:var(--pink)}
+.card{background:var(--cream);color:var(--ink);border-radius:24px;padding:18px 16px 16px;margin-top:14px;box-shadow:0 8px 0 -3px #0004;position:relative}
+.card h3{font:400 19px 'Titan One',sans-serif;margin:0 0 2px;color:var(--red)}
+.card .sub{font-size:13px;color:var(--mut);margin:0 0 12px;font-weight:700}
+.row{margin:0 0 14px}.row:last-child{margin-bottom:0}
+.row>b{display:block;font-weight:900;font-size:14px;margin:0 0 6px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;min-width:48px;height:42px;padding:0 13px;border-radius:14px;border:2px solid var(--line);background:#fffaf0;color:var(--ink);font:800 15px Nunito;transition:transform .15s,background .15s}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);box-shadow:0 4px 0 #8b1520}
+.chip.tag[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#3b0f25;box-shadow:0 4px 0 var(--pinkd)}
+.f{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.f .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:400 14px 'Titan One';display:grid;place-items:center}
+.f input,textarea{flex:1;width:100%;height:48px;border:2px solid var(--line);border-radius:14px;background:#fffaf0;color:var(--ink);font:700 16px Nunito;padding:0 12px;outline:none}
+.f input:focus,textarea:focus{border-color:var(--pink)}
+textarea{height:64px;padding:10px 12px;resize:none}
+.lk{flex:none;width:44px;height:48px;border-radius:14px;border:2px solid var(--line);background:#fffaf0;color:var(--mut);font-size:18px}
+.lk.on{border-color:var(--pink);color:var(--pinkd)}
+.url{display:none;margin:-2px 0 10px 34px}.url.show{display:block}
+.url input{height:42px;font-size:14px}
+.primary{width:100%;height:58px;margin-top:18px;border:0;border-radius:999px;background:var(--pink);color:#3b0f25;font:400 19px 'Titan One',sans-serif;box-shadow:0 5px 0 var(--pinkd),0 12px 20px -10px #000a}
+.foot{font-size:13px;color:#b9cdb0;text-align:center;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 30px;opacity:0;background:var(--cream);color:var(--ink);font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px -10px #000;transition:.35s;pointer-events:none;white-space:nowrap}
+.toast.show{translate:-50% 0;opacity:1}
+/* leitura */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sz{background:var(--red);color:#fff;border-radius:16px;padding:10px 6px 8px;text-align:center;box-shadow:0 4px 0 #8b1520}
+.sz small{display:block;font-size:11px;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.sz span{font:400 24px 'Titan One'}
+.sz.no{background:#e9dfc6;color:var(--mut);box-shadow:none}.sz.no span{font-size:16px;line-height:30px}
+ol.w{margin:0;padding:0;list-style:none;counter-reset:w}
+ol.w li{counter-increment:w;display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:2px dashed var(--line);font-weight:800}
+ol.w li:first-child{border-top:0;padding-top:2px}
+ol.w li::before{content:counter(w);flex:none;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#3b0f25;font:400 13px 'Titan One';display:grid;place-items:center;margin-top:1px}
+ol.w a{color:var(--red);font-size:13px;display:block;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:#fbd5e8;color:#5a1838;border-radius:10px;padding:4px 10px;font-weight:800;font-size:14px}
+.avoid{background:#fff3ec;border-radius:14px;padding:10px 12px;font-weight:700;color:#7a2a1d;font-size:15px}
+.empty{text-align:center;padding:10px 4px 4px}.empty .big{font:400 46px 'Titan One';color:#e2d8bf;line-height:1}
+.demo{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.demo button{border:2px solid #ffffff40;background:none;color:#d9e8cf;border-radius:999px;font:800 12px Nunito;padding:6px 12px}
+.demo button[aria-pressed=true]{background:#ffffff26;color:#fff}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+
+<div class="proto" role="group" aria-label="Telas do protótipo">
+  <button aria-pressed="true" data-v="edit">1 · Quem preenche</button>
+  <button aria-pressed="false" data-v="read">2 · Quem tirou lê</button>
+</div>
+<p class="pnote">Protótipo: nada aqui é salvo de verdade.</p>
+
+<!-- TELA 1: PREENCHER -->
+<section id="edit">
+  <div class="who"><img class="av" src="av-julia.jpg" alt=""><h2 class="t">Minha <em>lista</em></h2>
+  <p class="lead">Ajude quem te tirou a acertar. Só essa pessoa vai ver o que você escrever aqui.</p></div>
+  <div class="bar" aria-label="Progresso"><i></i><i></i><i></i><i></i></div>
+
+  <div class="card">
+    <h3>Tamanhos</h3><p class="sub">Toque no seu. Pode pular o que não quiser.</p>
+    <div class="row"><b>Camiseta</b><div class="chips" data-k="cam">
+      <button class="chip">PP</button><button class="chip">P</button><button class="chip">M</button><button class="chip">G</button><button class="chip">GG</button><button class="chip">XG</button></div></div>
+    <div class="row"><b>Calça</b><div class="chips scroll" data-k="cal"></div></div>
+    <div class="row"><b>Calçado</b><div class="chips scroll" data-k="pe"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Eu gostaria de ganhar</h3><p class="sub">Até 3 ideias. Link é opcional.</p>
+    <div id="ideas"></div>
+  </div>
+
+  <div class="card">
+    <h3>Eu curto</h3><p class="sub">Pra quem quiser fugir da lista.</p>
+    <div class="chips" data-k="tags" data-multi>
+      <button class="chip tag">Livro</button><button class="chip tag">Roupa</button><button class="chip tag">Cozinha</button><button class="chip tag">Planta</button><button class="chip tag">Vinho</button><button class="chip tag">Chocolate</button><button class="chip tag">Beleza</button><button class="chip tag">Casa</button><button class="chip tag">Jogo</button><button class="chip tag">Música</button><button class="chip tag">Esporte</button><button class="chip tag">Experiência</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Melhor não</h3><p class="sub">O que você não usa ou já tem demais.</p>
+    <textarea id="avoid" placeholder="Ex.: perfume, caneca, meia"></textarea>
+  </div>
+
+  <button class="primary" id="save">Salvar minha lista</button>
+  <p class="foot">Dá pra mudar até o dia da troca.</p>
+</section>
+
+<!-- TELA 2: LER -->
+<section id="read" hidden>
+  <div class="who"><img class="av" src="av-marcio.jpg" alt=""><h2 class="t">O que o <em>Márcio</em> quer</h2>
+  <p class="lead">Aparece embaixo do resultado, depois da animação.</p></div>
+  <div id="full">
+    <div class="card">
+      <h3>Tamanhos</h3><p class="sub">Atualizado ontem às 19:40</p>
+      <div class="sizes"><div class="sz"><small>Camiseta</small><span>G</span></div><div class="sz"><small>Calça</small><span>44</span></div><div class="sz no"><small>Calçado</small><span>não disse</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Ele gostaria de ganhar</h3>
+      <ol class="w"><li><div>Avental de churrasco de couro<a href="#" onclick="return false">ver link ↗</a></div></li><li><div>Livro do Laurentino Gomes</div></li><li><div>Uma cerveja artesanal diferente</div></li></ol>
+    </div>
+    <div class="card"><h3>Ele curte</h3><div class="tags"><span>Cozinha</span><span>Livro</span><span>Música</span></div></div>
+    <div class="card"><h3>Melhor não</h3><div class="avoid">Perfume e meia, por favor 😅</div></div>
+  </div>
+  <div id="none" hidden>
+    <div class="card empty"><div class="big">?</div><h3>Ainda não preencheu</h3><p class="sub" style="margin:4px 0 0">Quando o Márcio preencher, aparece aqui sozinho. O organizador lembra o grupo, sem entregar quem tirou quem.</p></div>
+  </div>
+  <div class="demo"><button aria-pressed="true" data-d="full">Com lista</button><button aria-pressed="false" data-d="none">Sem lista</button></div>
+</section>
+
+<div class="toast" id="toast">Lista salva 🎁</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const fill=(k,a,b)=>{const c=document.querySelector(`[data-k=${k}]`);for(let i=a;i<=b;i+=k==='cal'?2:1){const e=document.createElement('button');e.className='chip';e.textContent=i;c.appendChild(e)}};
+fill('cal',34,54);fill('pe',33,46);
+$('#ideas').innerHTML=[1,2,3].map(i=>`<div class="f"><span class="n">${i}</span><input placeholder="${['Ex.: livro de receitas','Ex.: fone sem fio','Ex.: vale de café'][i-1]}" data-i><button class="lk" type="button" aria-label="Adicionar link">🔗</button></div><div class="url"><input placeholder="Cole o link (opcional)"></div>`).join('');
+document.addEventListener('click',e=>{
+  const ch=e.target.closest('.chip');if(ch){const g=ch.parentElement,on=ch.getAttribute('aria-pressed')!=='true';if(!g.hasAttribute('data-multi'))g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));ch.setAttribute('aria-pressed',on);prog()}
+  const lk=e.target.closest('.lk');if(lk){const u=lk.parentElement.nextElementSibling;u.classList.toggle('show');lk.classList.toggle('on');if(u.classList.contains('show'))u.querySelector('input').focus()}
+  const v=e.target.closest('[data-v]');if(v){document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===v));$('#edit').hidden=v.dataset.v!=='edit';$('#read').hidden=v.dataset.v!=='read';scrollTo(0,0)}
+  const d=e.target.closest('[data-d]');if(d){document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===d));$('#full').hidden=d.dataset.d!=='full';$('#none').hidden=d.dataset.d!=='none'}
+  if(e.target.id==='save'){const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+});
+document.addEventListener('input',prog);
+function prog(){const s=[!!document.querySelector('.card:nth-of-type(1) [aria-pressed=true]')||!!document.querySelector('[data-k] [aria-pressed=true]:not(.tag)'),
+  [...document.querySelectorAll('[data-i]')].some(i=>i.value.trim()),!!document.querySelector('.tag[aria-pressed=true]'),!!$('#avoid').value.trim()];
+  document.querySelectorAll('.bar i').forEach((b,i)=>b.classList.toggle('on',s[i]))}
+</script>
+</body></html>
