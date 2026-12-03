@@ -235,6 +235,8 @@ function randInt(n){const lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do
 function grpOK(l){const c={};l.forEach(p=>{const g=p.grp||'_';c[g]=(c[g]||0)+1});return Object.values(c).every(v=>v>=2)}
 function derangeGroups(l){const out=new Array(l.length),by={};l.forEach((p,i)=>{(by[p.grp||'_']=by[p.grp||'_']||[]).push(i)});
   Object.values(by).forEach(ix=>{const d=derange(ix.length);ix.forEach((gi,k)=>{out[gi]=ix[d[k]]})});return out}
+function drawPerm(l){const ix=new Map(l.map((x,i)=>[x.id,i])),fx=Object.entries(FIX).filter(([g,r])=>ix.has(g)&&ix.has(r)&&g!==r);
+  for(let k=0;k<20000;k++){const p=derangeGroups(l);if(fx.every(([g,r])=>p[ix.get(g)]===ix.get(r)))return p}throw new Error('regra impossível')}
 function derange(n){for(;;){const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=randInt(i+1);[p[i],p[j]]=[p[j],p[i]]}if(p.every((v,i)=>v!==i))return p}}
 const digits=s=>{let d=String(s||'').replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return d.length>=12&&d.length<=13?d:''};
 const fmtTel=d=>{if(!d)return '';const r=d.slice(4);return `+${d.slice(0,2)} ${d.slice(2,4)} ${r.slice(0,-4)}-${r.slice(-4)}`};
@@ -242,7 +244,7 @@ const GREENS=['#c8202e','#2e6b34','#a51c30','#d9467a','#3a7a46'],TILT=[0];
 const OUT='cubic-bezier(.16,1,.3,1)',SPRING='cubic-bezier(.34,1.56,.64,1)';
 const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>';
 
-let GRP={},logged=null,showAdmin=false,db=null,admin=false,game=null,players=[],gotG=false,gotP=false,viewKey='',pick=null,authed=null,unlocked=null,revealed=null,fails=0,lockUntil=0,busy=false,modalFn=null,photoFor=null,ribAnims=[];
+let FIX={},GRP={},logged=null,showAdmin=false,db=null,admin=false,game=null,players=[],gotG=false,gotP=false,viewKey='',pick=null,authed=null,unlocked=null,revealed=null,fails=0,lockUntil=0,busy=false,modalFn=null,photoFor=null,ribAnims=[];
 const orgId=()=>{const p=players.find(x=>norm(x.name)===norm(CFG.organizerName||''));return p?p.id:null};
 const orgTab=()=>(!!logged&&logged===orgId()&&pick===logged)||location.hash==='#painel';
 const isOrg=()=>admin&&orgTab();
@@ -334,6 +336,7 @@ function renderAdmin(){
   const head=open?`<p style="margin-top:18px">${n<3?'São necessárias pelo menos 3 pessoas.':pend.length?`Falta criar senha: <strong>${esc(pend.map(p=>p.name).join(', '))}</strong>.`:`${n} pessoas prontas. Ao sortear, nada mais pode ser trocado.`}</p>
       ${d.length?`<p class="warn">Nomes repetidos: ${esc(d.join(', '))}.</p>`:''}
       ${gm.length?`<p style="margin:0 0 10px"><strong>Grupo fechado:</strong> ${esc(gm.map(p=>p.name).join(', '))} só se tiram entre si. <button class="ghost mini" style="color:var(--ink);border-color:var(--ink)" data-act="ungroup">Desfazer</button></p>${gok?'':'<p class="warn">Cada grupo precisa de pelo menos 2 pessoas, e o resto também.</p>'}`:''}
+      ${Object.keys(FIX).length?`<p style="margin:0 0 10px"><strong>Par combinado:</strong> ${esc(Object.entries(FIX).map(([g,r])=>(byId(g)||{}).name+' tira '+(byId(r)||{}).name).join('; '))}. Só você vê isso.</p>`:''}
       <button class="primary" style="margin:0 0 8px" data-act="draw" ${ready?'':'disabled'}>Sortear agora</button>`
     :`<p><strong>${l.filter(p=>p.seen).length} de ${game.n}</strong> já abriram o presente.</p>`;
   const waHead=`<div class="row" style="margin:6px 0 4px"><button class="ghost mini" style="flex:1;color:var(--ink);border-color:var(--ink)" data-act="copygroup">Copiar aviso pro grupo</button></div><p class="hint" style="margin:0 0 6px">${open?'Os botões “Avisar” abrem o WhatsApp de cada pessoa com o convite pronto pra criar a senha.':'Os botões “Avisar” abrem o WhatsApp de cada pessoa avisando que o sorteio aconteceu. O resultado nunca vai na mensagem.'}</p>`;
@@ -667,7 +670,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function doDraw(){
   const l=sorted(),n=l.length;
   if(drawn()||n<3||l.some(p=>!p.wp)||dups().length||!grpOK(l))throw new Error('not ready');
-  const p=derangeGroups(l),stop=mo('shuffle')?startShuffle():null,t0=Date.now();
+  const p=drawPerm(l),stop=mo('shuffle')?startShuffle():null,t0=Date.now();
   for(let i=0;i<n;i++){
     $('#mmsg').textContent=`Selando ${i+1} de ${n}…`;
     const pk=await S.importKey('spki',ub(l[i].pub),RSA,false,['encrypt']);
@@ -797,6 +800,7 @@ addEventListener('hashchange',()=>{showAdmin=location.hash==='#painel';render()}
     if(!u){signInAnonymously(auth).catch(()=>{clearTimeout(timer);fail('Não consegui entrar no sorteio. Recarregue a página.')});return}
     admin=!u.isAnonymous&&!!u.email&&u.emailVerified&&u.email.toLowerCase()===String(CFG.organizerEmail||'').toLowerCase();
     if(cfgUnsub){cfgUnsub();cfgUnsub=null}
+    if(admin)db.doc('config/fixed').onSnapshot(s=>{FIX=s.exists&&s.data().pairs||{};render()},()=>{});
     if(admin)cfgUnsub=db.doc('config/groups').onSnapshot(s=>{GRP={};const d=s.exists?s.data():{};Object.entries(d).forEach(([g,ids])=>Array.isArray(ids)&&ids.forEach(i=>GRP[i]=g));players=players.map(p=>({...p,grp:GRP[p.id]}));render()},()=>{});
     else{GRP={};players=players.map(p=>({...p,grp:undefined}))}
     if(!started){started=true;
