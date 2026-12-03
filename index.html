@@ -617,6 +617,8 @@ function playReveal(p,r,test){
   });
   A($('lbl'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:3000,duration:450,easing:OUT});
   if($('wa'))A($('wa'),[{opacity:0,transform:'translateY(140%) scale(.9)'},{opacity:1,transform:'translateY(-10%) scale(1.03)',offset:.6},{opacity:1,transform:'none'}],{delay:3350,duration:650,easing:OUT});
+  if(!reduce){const wk=[];let px=0,py=0;for(let i=0;i<=14;i++){const nx=i===14?0:(Math.random()*2-1)*3.2,ny=i===14?0:(Math.random()*2-1)*2.4;wk.push({offset:i/14,transform:`translate(${nx.toFixed(2)}px,${ny.toFixed(2)}px)`})}
+    ['cam','orb','cw','str','lbl','snow'].forEach(id=>{const el=$(id);if(el)el.animate(wk,{duration:7000,iterations:Infinity,easing:'ease-in-out',composite:'add'})})}
   at(3700,()=>A($('cw'),[{transform:'rotate(0)'},{transform:'rotate(2.2deg)'},{transform:'rotate(-1.6deg)'},{transform:'rotate(0)'}],{duration:3200,iterations:Infinity,easing:'ease-in-out'}));
   R.querySelectorAll('#snow i').forEach((el,i)=>A(el,[{opacity:0,transform:'translateY(-10%)'},{opacity:.8,offset:.15},{opacity:0,transform:'translateY(900%)'}],{delay:3000+(i%8)*450,duration:6000,iterations:Infinity,easing:'linear'}));
     if($('wa2'))ui.push($('wa2'));
