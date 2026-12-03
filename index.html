@@ -81,6 +81,8 @@ body.kb .scene .to{font-size:17px}
 body.kb #main .t{font-size:24px;margin:6px auto 2px}
 body.kb #main .hint{display:none}
 body.kb #main .link{margin-top:4px}
+.snd{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:30;width:40px;height:40px;border-radius:50%;border:2px solid #f6eedb99;background:#123214cc;color:var(--cream);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px)}
+.snd svg{width:20px;height:20px}.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}.snd[aria-pressed=false]{opacity:.7}
 .msg{min-height:22px;margin:10px 0 0;color:var(--pink);font-weight:800;font-size:15px;text-align:center}
 .tabs{display:flex;gap:6px;background:var(--cream);border-radius:999px;padding:5px;margin:0 0 30px;box-shadow:0 6px 0 -2px #0003}
 .tabs button{flex:1;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px Nunito,sans-serif}
@@ -172,6 +174,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <header><div class="hero"><img src="hero.jpg" alt="Amigo secreto 2026, letras de tricô rosa sobre lã verde"></div><div class="top"><h1 id="ttl">Amigo secreto</h1></div><p id="sub">Abrindo o embrulho…</p></header>
+<button class="snd" id="snd" aria-label="Som ligado" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <div class="lint" id="lint" aria-hidden="true"></div>
 <div class="band" role="presentation"></div>
 <div class="page">
@@ -212,6 +215,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
   <h3 id="mt"></h3><p id="mtext"></p><div id="mx"></div><input id="minput" type="tel" inputmode="tel" hidden><p class="msg" id="mmsg"></p>
   <div class="row"><button class="ghost" data-act="cancel">Cancelar</button><button class="primary" data-act="ok" id="mok"></button></div>
 </div></div>
+<script src="sfx.js?v=1"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getFirestore,doc as fdoc,collection as fcol,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot as fsnap,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -414,7 +418,7 @@ function makeFx(cv){
   raf=requestAnimationFrame(tick);addEventListener('resize',size);
   return{confetti,sparks,size,get W(){return W},get H(){return H},ambient:v=>ambient=v,kill:()=>{stop=true;cancelAnimationFrame(raf);removeEventListener('resize',size)}};
 }
-function closeOv(){revTimers.forEach(clearTimeout);revTimers=[];if(fx){fx.kill();fx=null}const o=document.getElementById('ov');if(o)o.remove();document.body.style.overflow=''}
+function closeOv(){if(window.SFX)SFX.stop();revTimers.forEach(clearTimeout);revTimers=[];if(fx){fx.kill();fx=null}const o=document.getElementById('ov');if(o)o.remove();document.body.style.overflow=''}
 
 function unwrap(){
   const p=byId(pick),r=unlocked&&byId(unlocked);if(!p||!r||revealed)return;
@@ -476,7 +480,7 @@ function playIntro(force){
 
 let justJoined=null;
 function playJoin(){
-  const sc=document.querySelector('#main .scene');if(!sc)return;
+  const sc=document.querySelector('#main .scene');if(!sc)return;if(window.SFX)SFX.join();
   const rt=sc.querySelector('.rt'),gt=sc.querySelector('.gt'),t=document.querySelector('#main .t');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const OUTc='cubic-bezier(.16,1,.3,1)';
@@ -521,6 +525,7 @@ function playReveal(p,r,test){
   $('snow').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*23)%30}%"></i>`).join('');
   const IN='cubic-bezier(.55,0,1,.45)',IO='cubic-bezier(.65,0,.35,1)';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,rate=reduce?4:1;
+  if(window.SFX)SFX.reveal(rate);
   const A=(el,kf,o)=>el.animate(kf,{fill:'both',...o,delay:(o.delay||0)/rate,duration:o.duration/rate,iterations:o.iterations||1});
   const at=(t,fn)=>revTimers.push(setTimeout(()=>{if($('st'))fn()},t/rate));
   const hide=(el,t)=>A(el,[{opacity:1},{opacity:0}],{delay:t,duration:1});
@@ -672,19 +677,20 @@ async function doDraw(){
 
 function ask(title,text,label,fn,input,extra){$('#mx').innerHTML=extra||'';$('#mok').hidden=false;const mi=$('#minput');mi.hidden=input===undefined;mi.value=input||'';$('#mt').textContent=title;$('#mtext').textContent=text;$('#mok').textContent=label;$('#mok').disabled=false;$('#mmsg').textContent='';modalFn=fn;$('#modal').hidden=false}
 
+{const sb=document.getElementById('snd'),sy=on=>{sb.setAttribute('aria-pressed',on);sb.setAttribute('aria-label',on?'Som ligado':'Som desligado')};if(window.SFX){sy(SFX.isOn());SFX.onChange(sy);sb.addEventListener('click',()=>SFX.toggle())}else sb.hidden=true}
 document.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const id=e.target.id;if(id==='fnew'||id==='fpin')pinFull();if(id==='fadd')addPerson()});
 document.addEventListener('input',e=>{if(e.target.id==='sl'&&+e.target.value>=96)unwrap();
-  if(e.target.id==='pin'||e.target.id==='p1'){const t=e.target,v=t.value.replace(/\D/g,'').slice(0,4);if(t.value!==v)t.value=v;if(busy)return;if(v.length)msg('');paintPin(v.length);setPins(v.length);if(v.length===4)setTimeout(pinFull,220)}});
+  if(e.target.id==='pin'||e.target.id==='p1'){const t=e.target,v=t.value.replace(/\D/g,'').slice(0,4);if(t.value!==v)t.value=v;if(busy)return;if(v.length)msg('');if(window.SFX&&v.length>(+t.dataset.n||0))SFX.needle(v.length);t.dataset.n=v.length;paintPin(v.length);setPins(v.length);if(v.length===4)setTimeout(pinFull,220)}});
 function pinFull(){const t=$('#pin')||$('#p1');if(!t||busy||t.value.length!==4)return;
   if(t.id==='pin')return login();
   if(!firstPin){firstPin=t.value;clearPin();setStep('Agora repita a mesma senha.');return}
   if(t.value!==firstPin){firstPin=null;clearPin();shakeBox();wrongPin();setStep('São 4 números. Toque nas casinhas.');return msg('Não bateu. Crie de novo.')}
   createPin()}
 function paintPin(n){document.querySelectorAll('#pb .cell').forEach((c,i)=>{c.classList.toggle('on',i<n);c.classList.toggle('cur',i===Math.min(n,3)&&n<4)})}
-function clearPin(){const t=$('#pin')||$('#p1');if(t)t.value='';paintPin(0);setPins(0)}
+function clearPin(){const t=$('#pin')||$('#p1');if(t){t.value='';t.dataset.n=0}paintPin(0);setPins(0)}
 function pinBusy(on){const b=$('#pb');if(!b)return;b.classList.toggle('busy',on);const t=b.querySelector('input');if(t)t.readOnly=on}
 function setStep(txt){const s=$('#step');if(!s||s.textContent===txt)return;s.textContent=txt;if(mo('pin'))s.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})}
-function shakeBox(){const b=$('#pb');if(!b||!mo('pin'))return;b.animate([{transform:'none'},{transform:'translateX(-12px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(3px)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
+function shakeBox(){if(window.SFX)SFX.wrong();const b=$('#pb');if(!b||!mo('pin'))return;b.animate([{transform:'none'},{transform:'translateX(-12px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(3px)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
 function kbOn(on){document.body.classList.toggle('kb',on&&matchMedia('(pointer:coarse)').matches);const b=$('#pb');if(b)b.classList.toggle('focus',on);if(on)requestAnimationFrame(()=>scrollTo(0,0))}
 document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#pb'))kbOn(true)});
 document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#pb'))setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('#pb'))kbOn(false)},60)});
@@ -715,6 +721,7 @@ document.addEventListener('click',e=>{
   if(a==='tab-org'&&orgTab()){showAdmin=true;render()}
   if(a==='gsignin'){signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{b.textContent='Não deu pra entrar. Tente de novo.'})}
   if(a==='gsignout'){signOut(auth).then(()=>signInAnonymously(auth))}
+  if(a==='pick'&&window.SFX)SFX.pop();
   if(a==='pick'){const fr=b.querySelector('.rt'),from=fr&&fr.getBoundingClientRect();pick=id;fails=0;render();scrollTo(0,0);if(mo('flip')){flipTo(from,document.querySelector('#main .scene .rt'),'0deg','-14deg');document.querySelectorAll('#main .gt,#main .to,#main .pinrow').forEach(el=>el.animate([{opacity:0,transform:'translateY(40px) scale(.9)'},{opacity:1,transform:'none'}],{duration:500,delay:80,easing:SPR,fill:'backwards',composite:'add'}));stagger('#main > :not(.scene)',220)}}
   if(a==='back'||a==='logout'){const prev=pick,sr=document.querySelector('#main .scene .rt'),from=sr&&sr.getBoundingClientRect();closeOv();pick=authed=unlocked=revealed=logged=null;showAdmin=false;ribbons(true);render();scrollTo(0,0);
     const g=prev&&document.querySelector(`.person[data-id="${CSS.escape(prev)}"] .rt`);if(g&&mo('flip')){g.scrollIntoView({block:'center'});flipTo(from,g,'-14deg','0deg');document.querySelectorAll('.grid .person').forEach((el,i)=>{if(!el.contains(g))el.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:380,delay:120+i*30,easing:'ease-out',fill:'backwards'})})}}

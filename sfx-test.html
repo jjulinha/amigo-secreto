@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sons · Amigo secreto</title>
+<style>
+body{margin:0;background:#1a441b;color:#f6eedb;font:16px/1.4 Nunito,system-ui,sans-serif;padding:24px 18px 60px}
+h1{font:800 24px Nunito,sans-serif;color:#f39ac6;margin:0 0 4px}p{margin:0 0 18px;color:#d9e8cf;font-size:14px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f39ac6;margin:26px 0 10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{min-height:56px;border:0;border-radius:16px;background:#f6eedb;color:#173d18;font:800 15px Nunito,sans-serif;padding:8px 10px;text-align:left}
+button small{display:block;font-weight:600;font-size:12px;color:#5b7a5c}
+button.big{grid-column:1/-1;background:#f39ac6;color:#3b0f25}
+button:active{transform:translateY(2px)}
+</style></head><body>
+<h1>Sons do amigo secreto</h1>
+<p>Toque em cada um para ouvir. Se o iPhone estiver no silencioso, nada toca: tire do silencioso.</p>
+<h2>Revelação</h2>
+<div class="g">
+<button class="big" data-s="reveal">▶ Revelação completa<small>Só o som, na ordem e no tempo da animação (≈ 13 s)</small></button>
+<button data-s="stop">■ Parar</button><button data-s="musicBox">Caixinha de música<small>trilha final</small></button>
+<button data-s="thump">Caixa caindo<small>baque no chão</small></button><button data-s="rumble">Caixa tremendo<small>ronco + papel</small></button>
+<button data-s="popper">Tampa estourando<small>pop</small></button><button data-s="sparkle">Brilho<small>quando a luz abre</small></button>
+<button data-s="shimmer">Bolinha girando<small>moeda</small></button><button data-s="scribble">Caneta escrevendo<small>nome no cartão</small></button>
+</div>
+<h2>Resto do site</h2>
+<div class="g">
+<button data-s="pop">Tocar no nome<small>pop de botão</small></button><button data-s="digits">4 dígitos<small>agulha de tricô</small></button>
+<button data-s="wrong">Senha errada<small>tum abafado</small></button><button data-s="jingle">Sininho<small>entrou no sorteio</small></button>
+<button class="big" data-s="join">▶ Animação de entrada completa<small>quando cria a senha</small></button>
+</div>
+<script src="sfx.js?v=1"></script>
+<script>
+SFX.setOn&&!SFX.isOn()&&SFX.setOn(true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;SFX.unlock();const s=b.dataset.s;
+  setTimeout(()=>{if(s==='digits'){[1,2,3,4].forEach(n=>setTimeout(()=>SFX.needle(n),n*230))}else SFX[s]()},40)});
+</script>
+</body></html>
