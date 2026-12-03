@@ -1,16 +1,12 @@
-// Configuração do Firebase (Console > Configurações do projeto > Seus apps > Web).
-// Essas chaves são públicas por natureza; a proteção vem das regras em firestore.rules.
 export default {
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyC1AVO870dewVrJHKJP-7C06a4C0RuH9ps",
+    authDomain: "amigo-secreto-bruno.firebaseapp.com",
+    projectId: "amigo-secreto-bruno",
+    storageBucket: "amigo-secreto-bruno.firebasestorage.app",
+    messagingSenderId: "601007563980",
+    appId: "1:601007563980:web:cfd765b172188160b2ce69"
   },
-  // Conta Google do organizador (a única que abre o painel)
-  organizerEmail: "",
-  // Nome do organizador na lista de participantes
+  organizerEmail: "contato@aue.productions",
   organizerName: "Bruno"
 };
