@@ -247,7 +247,9 @@ const orgId=()=>{const p=players.find(x=>norm(x.name)===norm(CFG.organizerName||
 const orgTab=()=>(!!logged&&logged===orgId()&&pick===logged)||location.hash==='#painel';
 const isOrg=()=>admin&&orgTab();
 const drawn=()=>game?.status==='drawn';
-const sorted=()=>[...players].sort((a,b)=>(a.at||0)-(b.at||0));
+const ORDER=['pedro','bruno','julia','fabio','adriana','helena maria','naiguel','maristela','marcio','vanize','ana','marina'];
+const ordIdx=p=>{const i=ORDER.indexOf(norm(p.name));return i<0?999:i};
+const sorted=()=>[...players].sort((a,b)=>ordIdx(a)-ordIdx(b)||(a.at||0)-(b.at||0));
 const byId=id=>players.find(p=>p.id===id);
 const addLog=(m,e)=>[...(m.log||[]),{t:Date.now(),e}].slice(-40);
 const ref=id=>db.doc('players/'+id);
