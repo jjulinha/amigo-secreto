@@ -16,7 +16,7 @@ button:active{transform:translateY(2px)}
 <h2>Revelação</h2>
 <div class="g">
 <button class="big" data-s="reveal">▶ Revelação completa<small>Só o som, na ordem e no tempo da animação (≈ 13 s)</small></button>
-<button data-s="stop">■ Parar</button><button data-s="musicBox">Caixinha de música<small>trilha final</small></button>
+<button data-s="musicStart">♪ Música de fundo<small>Noite Feliz</small></button><button data-s="musicStop">■ Parar música</button><button data-s="stop">■ Parar</button><button data-s="musicBox">Caixinha de música<small>trilha final</small></button>
 <button data-s="thump">Caixa caindo<small>baque no chão</small></button><button data-s="rumble">Caixa tremendo<small>ronco + papel</small></button>
 <button data-s="popper">Tampa estourando<small>pop</small></button><button data-s="sparkle">Brilho<small>quando a luz abre</small></button>
 <button data-s="shimmer">Bolinha girando<small>moeda</small></button><button data-s="scribble">Caneta escrevendo<small>nome no cartão</small></button>
@@ -27,7 +27,7 @@ button:active{transform:translateY(2px)}
 <button data-s="wrong">Senha errada<small>tum abafado</small></button><button data-s="jingle">Sininho<small>entrou no sorteio</small></button>
 <button class="big" data-s="join">▶ Animação de entrada completa<small>quando cria a senha</small></button>
 </div>
-<script src="sfx.js?v=1"></script>
+<script src="sfx.js?v=2"></script>
 <script>
 SFX.setOn&&!SFX.isOn()&&SFX.setOn(true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;SFX.unlock();const s=b.dataset.s;

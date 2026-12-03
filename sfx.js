@@ -107,8 +107,37 @@
     b.forEach(([s,mi])=>tine(mi,t+s*E,.07));
     [86,90,93,98].forEach((mi,i)=>tine(mi,t+28*E+.5+i*.07,.05))}
 
+  /* ---------- música de fundo: Noite Feliz (domínio público), bem baixinho ---------- */
+  const MV=.13;let mBus=null,mTimer=null,mStart=0,mNext=0,mDuck=null,mWant=false;
+  const SONG=(()=>{const E=.3,ev=[];
+    const mel=[[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],
+      [69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
+      [74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],[72,3],[67,1],[64,2],[67,3],[65,1],[62,2],[60,12]];
+    let t=0;mel.forEach(([m,d])=>{ev.push({t:t*E,k:'m',m:m+12,d:d*E});t+=d});
+    const ch=['C','C','C','C','G','G','C','C','F','F','C','C','F','F','C','C','G','G','C','C','C','G7','C','C'];
+    const CH={C:[48,60,64,67],G:[43,59,62,67],G7:[43,59,62,65],F:[41,60,65,69]};
+    ch.forEach((c,b)=>{const [r,...tri]=CH[c],bt=b*6*E;ev.push({t:bt,k:'b',m:r,d:6*E});ev.push({t:bt+3*E,k:'b2',m:r+7,d:3*E});ev.push({t:bt,k:'p',ms:tri,d:6*E})});
+    return {ev:ev.sort((a,b)=>a.t-b.t),len:(24*6+6)*E}})();
+  function mNote(e,t){const d=mBus;
+    if(e.k==='m'){const f=mtof(e.m);tone(f,t,{a:.004,d:Math.max(.9,e.d*1.6),g:.22,dest:d});tone(f*4.01,t,{a:.002,d:.3,g:.035,dest:d});tone(f*2,t,{a:.004,d:.6,g:.03,dest:d})}
+    else if(e.k==='b'||e.k==='b2'){tone(mtof(e.m),t,{a:.02,d:e.d*.9,g:e.k==='b'?.2:.1,lp:400,dest:d})}
+    else e.ms.forEach(m=>tone(mtof(m),t,{type:'triangle',a:.5,hold:e.d-.7,d:.8,g:.022,lp:1100,dest:d}))}
+  function mTick(){if(!ctx||!mBus)return;const ahead=ctx.currentTime+.8;
+    while(true){const loop=Math.floor(mNext),i=Math.round((mNext-loop)*1e6),e=SONG.ev[i];
+      const t=mStart+loop*SONG.len+e.t;if(t>ahead)break;if(t>ctx.currentTime-.05)mNote(e,t);
+      const ni=i+1;mNext=ni<SONG.ev.length?loop+ni/1e6:loop+1}}
+  function musicStart(){mWant=true;if(!on||mBus||!init())return;if(ctx.state!=='running')ctx.resume().catch(()=>{});
+    mBus=ctx.createGain();mBus.gain.value=0;mBus.connect(dry);const sd=ctx.createGain();sd.gain.value=.6;mBus.connect(sd);sd.connect(wet);
+    mBus.gain.setValueAtTime(0,ctx.currentTime);mBus.gain.linearRampToValueAtTime(MV,ctx.currentTime+3);
+    mStart=ctx.currentTime+.3;mNext=0;mTimer=setInterval(mTick,150);mTick()}
+  function musicStop(){if(!mBus)return;const b=mBus;mBus=null;clearInterval(mTimer);mTimer=null;const t=ctx.currentTime;b.gain.cancelScheduledValues(t);b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{try{b.disconnect()}catch(e){}},800)}
+  function duck(sec){if(!mBus)return;const t=ctx.currentTime,g=mBus.gain;clearTimeout(mDuck);g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.5);
+    if(sec)mDuck=setTimeout(unduck,sec*1000)}
+  function unduck(){clearTimeout(mDuck);if(!mBus)return;const t=ctx.currentTime,g=mBus.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(MV,t+2.5)}
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(on)ctx.resume().catch(()=>{})});
+
   function reveal(rate=1){
-    if(!ready())return;stop(true);
+    if(!ready())return;stop(true);duck(14/rate);
     bus=ctx.createGain();bus.connect(dry);const b=bus;
     const T0=now(),T=T0+.38/rate,q=x=>T+x/1000/rate;
     whoosh(T0,1800,500,.5,.16);
@@ -125,13 +154,13 @@
     tone(300,t+.2,{to:900,glide:.2,d:.15,g:.05,rev:.3});thump(t+.69,.45);
     for(let i=0;i<9;i++)needle(1+(i%4),t+1.05+i*.12);
     jingle(t+2.2);sparkle(t+2.25,10,.4,.05)}
-  function stop(fast){const b=revBus;revBus=null;if(!b||!ctx)return;const t=ctx.currentTime;
+  function stop(fast){if(ctx&&mBus&&!fast)unduck();const b=revBus;revBus=null;if(!b||!ctx)return;const t=ctx.currentTime;
     b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+(fast?.05:.6));setTimeout(()=>{try{b.disconnect()}catch(e){}},fast?120:700)}
 
   function setOn(v){on=!!v;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}
-    if(master)master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.03);listeners.forEach(f=>f(on));if(on){unlock();setTimeout(()=>ready()&&jingle(),60)}}
+    if(master)master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.03);listeners.forEach(f=>f(on));if(on){unlock();setTimeout(()=>ready()&&jingle(),60);if(mWant)musicStart()}else musicStop()}
   const wrap=fn=>(...a)=>{if(ready())fn(...a)};
   window.SFX={pop:wrap(pop),needle:wrap(needle),wrong:wrap(wrong),jingle:wrap(jingle),thump:wrap(thump),sparkle:wrap(sparkle),whoosh:wrap(whoosh),popper:wrap(popper),
     rumble:wrap(t=>rumble(now(),.67)),shimmer:wrap(()=>shimmer(now(),1.35)),scribble:wrap(()=>scribble(now(),.65)),musicBox:wrap(()=>{bus=ctx.createGain();bus.connect(dry);revBus=bus;musicBox(now());bus=null}),
-    reveal,join,stop,unlock,isOn:()=>on,setOn,toggle:()=>setOn(!on),onChange:f=>listeners.push(f)};
+    reveal,join,stop,unlock,musicStart,musicStop,isOn:()=>on,setOn,toggle:()=>setOn(!on),onChange:f=>listeners.push(f)};
 })();
