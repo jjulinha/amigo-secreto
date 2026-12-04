@@ -11,5 +11,6 @@ export default {
   organizerName: "Bruno",
   ns: "trabalho_",
   noArt: true,
+  photos: ["bruno"],
   order: ["pedro","kadu","larissa","bruno","kaleby","fernando"]
 };
