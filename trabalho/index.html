@@ -145,6 +145,7 @@ body.kb #main .link{margin-top:4px}
 .wl-foot{font-size:13px;color:#b9cdb0;text-align:center;margin-top:10px}
 .wl .ghost.wl-edit{display:block;margin:16px auto 0;color:var(--cream);border-color:var(--cream)}
 .mylist{display:block;margin:12px auto 0;color:var(--cream)!important;border-color:var(--cream)!important}
+.floor{text-align:center;margin:8px 0 6px}.floor span{display:inline-block;background:var(--cream);color:var(--red);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 -1px #0004}.floor b{font:400 16px 'Titan One',sans-serif}
 .msg{min-height:22px;margin:10px 0 0;color:var(--pink);font-weight:800;font-size:15px;text-align:center}
 .tabs{display:flex;gap:6px;background:var(--cream);border-radius:999px;padding:5px;margin:0 0 30px;box-shadow:0 6px 0 -2px #0003}
 .tabs button{flex:1;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px Nunito,sans-serif}
@@ -388,16 +389,18 @@ function V_list(me){const lv=listView,p=byId(lv.id)||me;return `<div class="wl">
 async function wlSave(){const me=byId(logged);if(!me||busy)return;busy=true;const m=$('#wlmsg');m.textContent='Salvando…';
   try{await ref(me.id).update({wish:wlCollect()});listView={id:me.id,edit:false};viewKey='';render();scrollTo({top:0,behavior:'smooth'});if(window.SFX)SFX.jingle()}
   catch(e){m.textContent='Não deu pra salvar. Tente de novo.'}finally{busy=false}}
+const FLOOR=+CFG.floor||0,brl=v=>'R$ '+v.toLocaleString('pt-BR');
+const floorPill=()=>FLOOR?`<p class="floor"><span>🎁 Presente de no mínimo <b>${brl(FLOOR)}</b></span></p>`:'';
 const V={
-  grid:()=>{const l=sorted();return `<h2 class="t">Quem é <em>você?</em></h2><p class="lbl">Toque na sua etiqueta.</p>`+
+  grid:()=>{const l=sorted();return `<h2 class="t">Quem é <em>você?</em></h2><p class="lbl">Toque na sua etiqueta.</p>${floorPill()}`+
     (l.length?`<div class="grid">${l.map(p=>`<button class="person" data-act="pick" data-id="${esc(p.id)}">${tag(p)}${nameArt(p)}<small>${!drawn()&&!p.wp?'primeiro acesso':''}</small></button>`).join('')}</div>`
     :`<p class="hint" style="margin-top:20px">${admin?'Cadastre os participantes no painel.':'O organizador ainda não cadastrou ninguém.'}</p>`)},
   create:p=>`${scene(p,1)}<h2 class="t">Crie sua <em>senha</em></h2><p class="lbl step" id="step">São 4 números. Toque nas casinhas.</p><form id="fnew" autocomplete="off">${pinbox('p1')}<p class="msg" id="msg" role="status"></p></form>
     <p class="hint">Guarde bem: é a única chave do seu resultado. Ninguém recupera, nem o organizador.</p><button class="link" data-act="back">Não sou eu</button>`,
   login:p=>`${scene(p,1)}<h2 class="t">Digite sua <em>senha</em></h2><p class="lbl step" id="step">Toque nas casinhas.</p><form id="fpin" autocomplete="off">${pinbox('pin')}<p class="msg" id="msg" role="status"></p></form><button class="link" data-act="back">Não sou eu</button>`,
   locked:p=>`${scene(p)}<h2 class="t">Sem <em>senha</em></h2><p class="lbl">Essa pessoa não criou a senha antes do sorteio. Fale com o organizador.</p><button class="link" data-act="back">Voltar</button>`,
-  wait:p=>`${scene(p)}<h2 class="t">Tudo <em>certo</em></h2><p class="lbl">Você está no sorteio. Volte quando o organizador sortear e use a mesma senha.</p><div class="joined"><p class="lbl">Já estão no suéter</p><div class="jrow" id="jrow"></div></div><button class="ghost mylist" data-act="wlmine">🎁 Minha lista de desejos</button><button class="link" data-act="logout">Sair</button>`,
-  unwrap:p=>`${scene(p)}<h2 class="t">Deslize para <em>abrir</em></h2>
+  wait:p=>`${scene(p)}<h2 class="t">Tudo <em>certo</em></h2>${floorPill()}<p class="lbl">Você está no sorteio. Volte quando o organizador sortear e use a mesma senha.</p><div class="joined"><p class="lbl">Já estão no suéter</p><div class="jrow" id="jrow"></div></div><button class="ghost mylist" data-act="wlmine">🎁 Minha lista de desejos</button><button class="link" data-act="logout">Sair</button>`,
+  unwrap:p=>`${scene(p)}<h2 class="t">Deslize para <em>abrir</em></h2>${floorPill()}
     <div class="slide"><span>Deslize</span><input type="range" id="sl" min="0" max="100" value="0" aria-label="Deslize para abrir"></div><button class="ghost mylist" data-act="wlmine">🎁 Minha lista de desejos</button><button class="link" data-act="logout">Agora não</button>`
 };
 
@@ -840,8 +843,8 @@ document.addEventListener('click',e=>{
       return new Promise(()=>{})},'');setTimeout(()=>$('#minput').focus(),50)}
   if(a==='copylists'&&isOrg()){const t=`🎁 Novidade no amigo secreto: agora cada um tem uma lista de desejos!\n\nEntra no link, toca no seu nome, digita sua senha e toca em "Minha lista de desejos". Coloca seus tamanhos (camiseta, calça, calçado), até 3 ideias de presente e o que você curte.\n\nTodo mundo pode ver a lista de todo mundo, então ajuda quem te tirou e quem quiser te dar um mimo extra:\n${LINK}`;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar aviso das listas'},1800)}).catch(()=>{b.textContent='Não deu pra copiar'})}
-  if(a==='copygroup'&&isOrg()){const open=!drawn(),t=open?`O amigo secreto já está no ar! Entra no link, toca no seu nome e cria sua senha de 4 números: ${LINK}`:`O sorteio do amigo secreto aconteceu! Entra no link, toca no seu nome e usa sua senha pra abrir o seu presente: ${LINK}`;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar aviso pro grupo'},1800)}).catch(()=>{b.textContent='Não deu pra copiar'})}
+  if(a==='copygroup'&&isOrg()){const open=!drawn(),t=open?`O amigo secreto já está no ar! Entra no link, toca no seu nome e cria sua senha de 4 números: ${LINK}`:`O sorteio do amigo secreto aconteceu! Entra no link, toca no seu nome e usa sua senha pra abrir o seu presente: ${LINK}`;const tt=FLOOR?t+`\n\n🎁 Valor mínimo do presente: ${brl(FLOOR)}`:t;
+    (navigator.clipboard?navigator.clipboard.writeText(tt):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar aviso pro grupo'},1800)}).catch(()=>{b.textContent='Não deu pra copiar'})}
   if(a==='testtoast'&&isOrg())showDrawToast();
   if(a==='testshuf'&&isOrg())ask('Simulação do sorteio','Só a animação. Nada é sorteado nem gravado.','Rodar simulação',async()=>{const st=startShuffle();await sleep(2200);st();await sleep(1300)},undefined,'<div class="shuf" id="shuf"></div>');
   if(a==='testintro'&&isOrg()){scrollTo(0,0);playIntro(true)}
