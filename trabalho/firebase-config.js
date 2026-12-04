@@ -1,0 +1,15 @@
+export default {
+  firebase: {
+    apiKey: "AIzaSyC1AVO870dewVrJHKJP-7C06a4C0RuH9ps",
+    authDomain: "amigo-secreto-bruno.firebaseapp.com",
+    projectId: "amigo-secreto-bruno",
+    storageBucket: "amigo-secreto-bruno.firebasestorage.app",
+    messagingSenderId: "601007563980",
+    appId: "1:601007563980:web:cfd765b172188160b2ce69"
+  },
+  organizerEmail: "contato@aue.productions",
+  organizerName: "Bruno",
+  ns: "trabalho_",
+  noArt: true,
+  order: ["pedro","kadu","larissa","bruno","kaleby","fernando"]
+};

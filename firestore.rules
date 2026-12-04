@@ -23,5 +23,22 @@ service cloud.firestore {
         || (signed() && request.resource.data.diff(resource.data).affectedKeys()
                .hasOnly(['entries','fails','last','seen','log','wish']));
     }
+    match /trabalho_game/{d} {
+      allow read: if signed();
+      allow write: if org();
+    }
+    match /trabalho_config/{d} {
+      allow read, write: if org();
+    }
+    match /trabalho_players/{id} {
+      allow read: if signed();
+      allow create, delete: if org();
+      allow update: if org()
+        || (signed() && !('wp' in resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['pub','wp','salt','iv','claimed','last','entries','log']))
+        || (signed() && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['entries','fails','last','seen','log','wish']));
+    }
   }
 }

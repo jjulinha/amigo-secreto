@@ -311,7 +311,7 @@ const orgId=()=>{const p=players.find(x=>norm(x.name)===norm(CFG.organizerName||
 const orgTab=()=>(!!logged&&logged===orgId()&&pick===logged)||location.hash==='#painel';
 const isOrg=()=>admin&&orgTab();
 const drawn=()=>game?.status==='drawn';
-const ORDER=['bruno','julia','fabio','adriana','pedro','helena maria','naiguel','maristela','marcio','vanize','ana','marina'];
+const ORDER=CFG.order||['bruno','julia','fabio','adriana','pedro','helena maria','naiguel','maristela','marcio','vanize','ana','marina'];
 const ordIdx=p=>{const i=ORDER.indexOf(norm(p.name));return i<0?999:i};
 const sorted=()=>[...players].sort((a,b)=>ordIdx(a)-ordIdx(b)||(a.at||0)-(b.at||0));
 const byId=id=>players.find(p=>p.id===id);
@@ -319,7 +319,7 @@ const addLog=(m,e)=>[...(m.log||[]),{t:Date.now(),e}].slice(-40);
 const ref=id=>db.doc('players/'+id);
 const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 const idx=p=>Math.max(0,sorted().findIndex(x=>x.id===p.id));
-const PH={julia:['av-julia',1.188],bruno:['av-bruno',1.161],marcio:['av-marcio',1.24],fabio:['av-fabio',1.21],pedro:['av-pedro',1.2],'helena maria':['av-helena-maria',1.198],naiguel:['av-naiguel',1.209],vanize:['av-vanize',1.188],maristela:['av-maristela',1.2],ana:['av-ana',1.178],adriana:['av-adriana',1.231],marina:['av-marina',1.21]};
+const PH=CFG.noArt?{}:{julia:['av-julia',1.188],bruno:['av-bruno',1.161],marcio:['av-marcio',1.24],fabio:['av-fabio',1.21],pedro:['av-pedro',1.2],'helena maria':['av-helena-maria',1.198],naiguel:['av-naiguel',1.209],vanize:['av-vanize',1.188],maristela:['av-maristela',1.2],ana:['av-ana',1.178],adriana:['av-adriana',1.231],marina:['av-marina',1.21]};
 function avatar(p){
   const ph=typeof p.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo)?p.photo:'';
   const ini=esc(String(p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
@@ -633,7 +633,7 @@ function playReveal(p,r,test){
   R.innerHTML='<style>'+ANIM_CSS+'</style>'+ANIM_HTML
     .replace('__AV__',ph?`<img src="${ph}" alt="">`:PH[norm(r.name)]?`<img src="${PH[norm(r.name)][0]}.jpg" alt="" style="object-position:50% 100%">`:`<span>${ini}</span>`)
     .replace('__NAME__',esc(r.name))
-    .replace('__WA__',(d?`<a class="wa" id="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">${WA}Ver o contato de ${esc(r.name.split(' ')[0])} no WhatsApp</a>`:'')+(/^\d{12,13}$/.test(p.phone||'')?`<a class="wa2" id="wa2" href="https://wa.me/${p.phone}?text=${encodeURIComponent('Meu amigo secreto: '+r.name+(d?' · contato: https://wa.me/'+d:''))}" target="_blank" rel="noopener">Guardar o resultado no meu WhatsApp</a>`:'')+(test?'':`<a class="wa2" href="#" data-act="wlsee" data-id="${esc(r.id)}" style="margin-top:6px">🎁 Ver a lista de desejos de ${esc(r.name.split(' ')[0])}</a>`))
+    .replace('__WA__',(d?`<a class="wa" id="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">${WA}Ver o contato de ${esc(r.name.split(' ')[0])} no WhatsApp</a>`:'')+(/^\d{12,13}$/.test(p.phone||'')?`<a class="wa2" id="wa2" href="https://wa.me/${p.phone}?text=${encodeURIComponent('Meu amigo secreto: '+r.name+(d?' · contato: https://wa.me/'+d:''))}" target="_blank" rel="noopener">Guardar o resultado no meu WhatsApp</a>`:'')+(test?'':`<a class="wa2" role="button" tabindex="0" data-act="wlsee" data-id="${esc(r.id)}" style="margin-top:6px">🎁 Ver a lista de desejos de ${esc(r.name.split(' ')[0])}</a>`))
     .replace('__HINT__',(d?'':'Contato não cadastrado. ')+(test?'Teste: nada foi gravado e o sorteio não mudou.':'Resultado travado: não dá para refazer nem trocar.'))
     .replace('__ACT__',test?'closeov':'logout').replace('__CLOSE__',test?'Fechar teste':'Esconder e sair');
   document.body.appendChild(host);document.body.style.overflow='hidden';
@@ -875,7 +875,7 @@ $('#pfile').addEventListener('change',async()=>{const f=$('#pfile').files[0];if(
 
 
 
-const KN={'julia':['kn-julia.png',25.0,7.6],'bruno':['kn-bruno.png',25.9,7.1],'pedro':['kn-pedro.png',25.4,7.8],'ana':['kn-ana.png',25.7,8.0],'helena maria':['kn-helena-maria.png',27.6,6.1],'naiguel':['kn-naiguel.png',30.7,7.6],'maristela':['kn-maristela.png',25.7,7.6],'marcio':['kn-marcio.png',26.0,7.0],'vanize':['kn-vanize.png',25.4,7.8],'marina':['kn-marina.png',25.7,7.6],'fabio':['kn-fabio.png',33.6,-0.4],'adriana':['kn-adriana.png',25.5,7.6]};
+const KN=CFG.noArt?{}:{'julia':['kn-julia.png',25.0,7.6],'bruno':['kn-bruno.png',25.9,7.1],'pedro':['kn-pedro.png',25.4,7.8],'ana':['kn-ana.png',25.7,8.0],'helena maria':['kn-helena-maria.png',27.6,6.1],'naiguel':['kn-naiguel.png',30.7,7.6],'maristela':['kn-maristela.png',25.7,7.6],'marcio':['kn-marcio.png',26.0,7.0],'vanize':['kn-vanize.png',25.4,7.8],'marina':['kn-marina.png',25.7,7.6],'fabio':['kn-fabio.png',33.6,-0.4],'adriana':['kn-adriana.png',25.5,7.6]};
 const nameArt=p=>{const k=KN[norm(p.name)];return k?`<span class="knw"><img class="kn" src="${k[0]}" alt="${esc(p.name)}" style="height:${k[1]}px;top:${k[2]}px"></span>`:`<span class="pn">${esc(p.name)}</span>`};
 function knitImg(rows,pal,cw,ch,bg){
   const H=rows.length,Wd=rows[0].length,c=document.createElement('canvas');c.width=Wd*cw;c.height=H*ch;const x=c.getContext('2d');
@@ -920,7 +920,7 @@ addEventListener('hashchange',()=>{showAdmin=location.hash==='#painel';render()}
   const conv=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&v.__delete__===true)?deleteField():v;return r};
   const wrap=x=>({id:x.id,exists:x.exists(),data:()=>x.data()});
   const mk=ref=>({id:ref.id,get:async()=>wrap(await getDoc(ref)),set:d=>setDoc(ref,d),update:d=>updateDoc(ref,conv(d)),delete:()=>deleteDoc(ref),onSnapshot:(n,e)=>fsnap(ref,x=>n(wrap(x)),e)});
-  db={doc:p=>mk(fdoc(fs,p)),collection:p=>{const c=fcol(fs,p);return{doc:id=>mk(id?fdoc(c,id):fdoc(c)),onSnapshot:(n,e)=>fsnap(c,x=>n({docs:x.docs.map(wrap)}),e)}}};
+  const NS=CFG.ns||'';db={doc:p=>mk(fdoc(fs,NS+p)),collection:p=>{const c=fcol(fs,NS+p);return{doc:id=>mk(id?fdoc(c,id):fdoc(c)),onSnapshot:(n,e)=>fsnap(c,x=>n({docs:x.docs.map(wrap)}),e)}}};
   const err=()=>{clearTimeout(timer);fail('Perdi a conexão com o sorteio. Recarregue a página.')};
   let started=false,cfgUnsub=null;
   onAuthStateChanged(auth,u=>{
