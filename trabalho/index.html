@@ -227,7 +227,10 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 .lint i{position:absolute;top:0;width:var(--z,4px);height:var(--z,4px);border-radius:50%;background:#f6eedb;filter:blur(1px);animation:lintfall var(--t,14s) linear infinite;animation-delay:var(--dl,0s)}
 @media(prefers-reduced-motion:reduce){.grid .rt,.scene .rt,.scene .gt,.band,.lint i{animation:none}.lint{display:none}}
 .av.ph{overflow:visible;background:none}
-.av.ph>span{position:absolute;left:0;bottom:0;width:100%;height:calc(100% * var(--R));background-size:100% 100%;background-repeat:no-repeat}
+.av.ph>span{position:absolute;left:0;bottom:0;width:100%;height:calc(100% * var(--R))}
+.av.ph>span::before{content:'';position:absolute;inset:0;background:var(--img) 0 0/100% 100% no-repeat;translate:0 var(--py,0%);transition:translate .5s cubic-bezier(.34,1.56,.64,1)}
+.av.ph.pan{--py:var(--py0)}
+.person:hover .av.ph.pan,.person:focus-visible .av.ph.pan,.rt:hover .av.ph.pan,.wl-p:hover .av.ph.pan{--py:0%}
 .phb{-webkit-mask:radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);mask:radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%)}
 .phc{-webkit-mask:linear-gradient(#000 0 var(--cy),#0000 var(--cy)),radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);mask:linear-gradient(#000 0 var(--cy),#0000 var(--cy)),radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);filter:drop-shadow(0 4px 4px #0005)}
 @media(prefers-reduced-motion:reduce){.rt{transition:none}}
@@ -326,7 +329,7 @@ function avatar(p){
   const ph=typeof p.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo)?p.photo:'';
   const ini=esc(String(p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
   const pp=PH[norm(p.name)];
-  if(pp&&!ph){const cy=((1-1/(2*pp[1]))*100).toFixed(2)+'%';return `<span class="av ph" style="--c:${GREENS[idx(p)%GREENS.length]};--R:${pp[1]};--cy:${cy}"><span class="phb" style="background-image:url(${pp[0]}.jpg)"></span><span class="phc" style="background-image:url(${pp[0]}-cut.png)"></span></span>`}
+  if(pp&&!ph){const cy=((1-1/(2*pp[1]))*100).toFixed(2)+'%';return `<span class="av ph${pp[2]?' pan':''}" style="--c:${GREENS[idx(p)%GREENS.length]};--R:${pp[1]};--cy:${cy}${pp[2]?`;--py0:${+pp[2]}%`:''}"><span class="phb" style="--img:url(${pp[0]}.jpg)"></span><span class="phc" style="--img:url(${pp[0]}-cut.png)"></span></span>`}
   return `<span class="av" style="--c:${GREENS[idx(p)%GREENS.length]}">${ph?`<img src="${ph}" alt="">`:ini}</span>`;
 }
 const tag=(p,cls='')=>`<span class="rt ${cls}" style="--r:${TILT[idx(p)%TILT.length]}deg;--d:${(-idx(p)*.73).toFixed(2)}s">${avatar(p)}</span>`;
