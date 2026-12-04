@@ -321,7 +321,7 @@ const ref=id=>db.doc('players/'+id);
 const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 const idx=p=>Math.max(0,sorted().findIndex(x=>x.id===p.id));
 const PH_ALL={julia:['av-julia',1.188],bruno:['av-bruno',1.161],marcio:['av-marcio',1.24],fabio:['av-fabio',1.21],pedro:['av-pedro',1.2],'helena maria':['av-helena-maria',1.198],naiguel:['av-naiguel',1.209],vanize:['av-vanize',1.188],maristela:['av-maristela',1.2],ana:['av-ana',1.178],adriana:['av-adriana',1.231],marina:['av-marina',1.21]};
-const PH=CFG.photos?Object.fromEntries(Object.entries(PH_ALL).filter(([k])=>CFG.photos.includes(k))):CFG.noArt?{}:PH_ALL;
+const PH={...(CFG.photos?Object.fromEntries(Object.entries(PH_ALL).filter(([k])=>CFG.photos.includes(k))):CFG.noArt?{}:PH_ALL),...(CFG.photoMap||{})};
 function avatar(p){
   const ph=typeof p.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo)?p.photo:'';
   const ini=esc(String(p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());

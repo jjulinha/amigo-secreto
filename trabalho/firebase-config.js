@@ -12,5 +12,6 @@ export default {
   ns: "trabalho_",
   noArt: true,
   photos: ["bruno"],
+  photoMap: { kadu: ["av-kadu", 1.239], pedro: ["av-pedro-trab", 1.228] },
   order: ["pedro","kadu","larissa","bruno","kaleby","fernando"]
 };
