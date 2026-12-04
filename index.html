@@ -230,6 +230,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 .av.ph>span{position:absolute;left:0;bottom:0;width:100%;height:calc(100% * var(--R))}
 .av.ph>span::before{content:'';position:absolute;inset:0;background:var(--img) 0 0/100% 100% no-repeat;translate:0 var(--py,0%);transition:translate .5s cubic-bezier(.34,1.56,.64,1)}
 .av.ph.pan{--py:var(--py0)}
+.av.ph.pan>.phb{background:var(--pbg,#f9757b)}
 .person:hover .av.ph.pan,.person:focus-visible .av.ph.pan,.rt:hover .av.ph.pan,.wl-p:hover .av.ph.pan{--py:0%}
 .phb{-webkit-mask:radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);mask:radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%)}
 .phc{-webkit-mask:linear-gradient(#000 0 var(--cy),#0000 var(--cy)),radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);mask:linear-gradient(#000 0 var(--cy),#0000 var(--cy)),radial-gradient(circle closest-side at 50% var(--cy),#000 97%,#0000 100%);filter:drop-shadow(0 4px 4px #0005)}
@@ -286,7 +287,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getFirestore,doc as fdoc,collection as fcol,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot as fsnap,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import CFG from './firebase-config.js?v=5';
+import CFG from './firebase-config.js?v=6';
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
