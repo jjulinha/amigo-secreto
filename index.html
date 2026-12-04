@@ -286,7 +286,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:900;min-height:36px}
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getFirestore,doc as fdoc,collection as fcol,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot as fsnap,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import CFG from './firebase-config.js';
+import CFG from './firebase-config.js?v=5';
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
